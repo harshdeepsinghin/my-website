@@ -14,11 +14,11 @@
       <div>{{ .Content }}</div>
     {{ end }}
 
-    {{ $paginator := .Paginate (.Pages) 3 }}
+    {{ $paginator := .Paginate (.Pages.ByLastmod.Reverse) 3 }}
     {{ range $paginator.Pages }}
       <div class="card" onclick="location.href='{{ .RelPermalink }}';">
         <a class="card-title">{{ .Title }}</a>
-        <div class="card-date">{{ .Date.Format "2 January 2006" }}</div>
+        <div class="card-date">{{ .Lastmod.Format "2 January 2006" }}</div>
       </div>
     {{ end }}
 
