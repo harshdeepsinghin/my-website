@@ -42,7 +42,7 @@ A passionate programmer and technical enthusiast, I thrive on solving complex pr
   ## Education
 
   - **B.Tech in Computer Science Engineering (Cyber Security)** — UPES Dehradun (Aug 2023 – Present)
-    - CGPA: 8.44/10
+    - CGPA: 8.49/10
   - **12th, CBSE** — SMCS Vikasnagar (Apr 2022 – Mar 2023)
     - Percentage: 74%
   - **10th, CBSE** — SMCS Vikasnagar (Apr 2020 – Mar 2021)
