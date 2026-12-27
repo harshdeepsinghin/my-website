@@ -1,0 +1,6 @@
+{{- if eq . "chatgpt" -}}ChatGPT
+{{- else if eq . "perplexity" -}}Perplexity
+{{- else if eq . "gemini" -}}Gemini
+{{- else if eq . "phind" -}}Phind
+{{- else -}}{{ . | humanize }}
+{{- end -}}

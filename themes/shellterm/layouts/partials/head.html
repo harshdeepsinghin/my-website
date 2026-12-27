@@ -1,9 +1,31 @@
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
-<title>{{ .Site.Title }}</title>
-<!-- themes/resume/layouts/partials/head.html -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := .Site.Title -}}
+{{- if not .IsHome -}}
+  {{- $title = printf "%s — %s" .Title .Site.Title -}}
+{{- else -}}
+  {{- $title = printf "%s — %s" .Site.Title .Site.Params.role -}}
+{{- end -}}
+<title>{{ $title }}</title>
+{{- $desc := .Site.Params.description -}}
+{{- if not .IsHome -}}
+  {{- with .Description -}}{{- $desc = . -}}{{- else -}}{{- with .Summary -}}{{- $desc = . | plainify | truncate 160 "…" -}}{{- end -}}{{- end -}}
+{{- end -}}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta name="theme-color" content="#f2f5f1">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Devanagari:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ "css/styles.css" | relURL }}">
-<link href='https://fonts.googleapis.com/css?family=Fira Code' rel='stylesheet'>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-<link rel="icon" type="image/x-icon" href="https://harshdeepsingh.sirv.com/Icons/favicon.ico">
-<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+<script>
+  try {
+    var storedTheme = localStorage.getItem('hds-theme');
+    if (storedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+  } catch (e) {}
+</script>

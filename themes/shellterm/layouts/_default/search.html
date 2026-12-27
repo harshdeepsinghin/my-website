@@ -1,17 +1,26 @@
 {{ define "main" }}
-  <div class="taxonomy-toggle-buttons">
-    <a href="/tags" class="taxonomy-button {{ if eq .Section "tags" }}active{{ end }}">Tags</a>
-    <a href="/categories" class="taxonomy-button {{ if eq .Section "categories" }}active{{ end }}">Categories</a>
-    <a href="/search" class="taxonomy-button {{ if eq .File.BaseFileName "search" }}active{{ end }}">Search</a>
+<div class="wrap page">
+  <header class="page-head">
+    <p class="eyebrow">Find</p>
+    <h1>Search</h1>
+    <p class="page-lede">Search across posts. Try a topic like “docker”, “cryptography” or “notes”.</p>
+  </header>
+
+  <div class="toolbar">
+    <nav class="toolbar-links" aria-label="Browse">
+      <a href="{{ "/tags/" | relURL }}">Tags</a>
+      <a href="{{ "/categories/" | relURL }}">Categories</a>
+      <a href="{{ "/search/" | relURL }}" class="is-active" aria-current="page">Search</a>
+    </nav>
   </div>
 
-  <div class="search-wrapper">
-    <input type="search" id="search-input" placeholder="Search posts..." />
-    <div id="search-results" class="search-results-wrapper">
-      <ul id="search-list" class="search-list"></ul>
-    </div>
+  <div class="search-box">
+    <label class="mono-label" for="search-input">Search posts</label>
+    <input type="search" id="search-input" placeholder="Type to search…" autocomplete="off" spellcheck="false">
   </div>
+  <div id="search-results" class="search-results" aria-live="polite"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
-  <script src="/js/search.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2" defer></script>
+  <script src="{{ "js/search.js" | relURL }}" defer></script>
+</div>
 {{ end }}

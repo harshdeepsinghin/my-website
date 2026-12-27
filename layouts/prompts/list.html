@@ -1,66 +1,51 @@
 {{ define "main" }}
-<div class="prompts-container">
-  <div class="prompts-header">
+<div class="wrap page">
+  <header class="page-head">
+    <p class="eyebrow">Tool</p>
     <h1>{{ .Title }}</h1>
-    {{ if .Content }}
-      <p class="prompts-description">{{ .Content | plainify }}</p>
-    {{ end }}
-  </div>
+    {{ with .Description }}<p class="article-lede">{{ . }}</p>{{ end }}
+    {{ with .Content }}<p class="page-lede">{{ . | plainify }}</p>{{ end }}
+  </header>
 
-  <!-- Category Filter -->
-  <div class="prompts-filter">
-    <button class="filter-btn active" data-category="all">All</button>
+  <div class="prompt-filter" role="group" aria-label="Filter prompts by category">
+    <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">All</button>
     {{ $categories := slice }}
     {{ range .Pages }}
-      {{ with .Params.category }}
-        {{ $categories = $categories | append . }}
-      {{ end }}
+      {{ with .Params.category }}{{ $categories = $categories | append . }}{{ end }}
     {{ end }}
     {{ range ($categories | uniq) }}
-      <button class="filter-btn" data-category="{{ . | urlize }}">{{ . }}</button>
+      <button class="filter-btn" type="button" data-category="{{ . | urlize }}" aria-pressed="false">{{ . }}</button>
     {{ end }}
   </div>
 
-  <!-- Prompts Grid -->
   <div class="prompts-grid">
-    {{ range .Pages }}
-      <div class="prompt-card" data-category="{{ .Params.category | urlize }}">
-        <a href="{{ .RelPermalink }}" class="prompt-card-link">
-          <div class="prompt-card-category">{{ .Params.category }}</div>
-          <h2 class="prompt-card-title">{{ .Title }}</h2>
-          <p class="prompt-card-description">{{ .Params.description }}</p>
-          <div class="prompt-card-ai">
-            {{ range .Params.ai }}
-              <span class="ai-badge">{{ . }}</span>
-            {{ end }}
-          </div>
-        </a>
-      </div>
+    {{ range .Pages.ByTitle }}
+      <a class="prompt-card" data-category="{{ .Params.category | urlize }}" href="{{ .RelPermalink }}">
+        <span class="prompt-card-category">{{ .Params.category }}</span>
+        <h2 class="prompt-card-title">{{ .Title }}</h2>
+        <p class="prompt-card-description">{{ .Description }}</p>
+        <div class="prompt-card-foot">
+          <span>{{ range $i, $ai := .Params.ai }}{{ if $i }} · {{ end }}{{ partial "ai-label.html" $ai }}{{ end }}</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </a>
     {{ end }}
   </div>
 </div>
 
 <script>
-  // Category filter functionality
-  document.addEventListener('DOMContentLoaded', function() {
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.prompt-card');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', function() {
-        const category = this.dataset.category;
-        
-        // Update active button
-        filterBtns.forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        
-        // Filter cards
-        cards.forEach(card => {
-          if (category === 'all' || card.dataset.category === category) {
-            card.style.display = 'block';
-          } else {
-            card.style.display = 'none';
-          }
+  document.addEventListener('DOMContentLoaded', function () {
+    var buttons = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('.prompt-card');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var category = btn.dataset.category;
+        buttons.forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+        cards.forEach(function (card) {
+          card.hidden = !(category === 'all' || card.dataset.category === category);
         });
       });
     });

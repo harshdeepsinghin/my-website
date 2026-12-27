@@ -1,65 +1,91 @@
-document.addEventListener("DOMContentLoaded", async () => {
-  async function fetchData() {
-    const res = await fetch("/posts/index.json");
-    if (!res.ok) {
-      console.error("Failed to fetch posts/index.json:", res.status);
-      return [];
-    }
-    return await res.json();
-  }
+document.addEventListener('DOMContentLoaded', async function () {
+  var input = document.getElementById('search-input');
+  var results = document.getElementById('search-results');
+  if (!input || !results) return;
 
-  function search(data, term) {
-    const fuse = new Fuse(data, {
-      keys: ["title", "content"],
-      threshold: 0.3,
-      ignoreLocation: true,
-      includeScore: true,
-    });
-    return fuse.search(term);
+  var data = [];
+  try {
+    var res = await fetch('/posts/index.json');
+    if (res.ok) data = await res.json();
+  } catch (err) {
+    data = [];
   }
-
-  const input = document.getElementById("search-input");
-  const results = document.getElementById("search-results");
-  const data = await fetchData();
 
   if (!data.length) {
-    results.innerHTML = "<p>No data found to search.</p>";
+    var empty = document.createElement('p');
+    empty.className = 'search-empty';
+    empty.textContent = 'No posts indexed yet.';
+    results.appendChild(empty);
     return;
   }
 
-  input.addEventListener("input", () => {
-    const value = input.value.trim();
-    results.innerHTML = "";
+  var fuse = new window.Fuse(data, {
+    keys: ['title', 'description', 'content'],
+    threshold: 0.3,
+    ignoreLocation: true,
+    includeScore: true
+  });
 
+  function formatDate(iso) {
+    return new Date(iso).toLocaleDateString(undefined, {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric'
+    });
+  }
+
+  function renderRow(item) {
+    var a = document.createElement('a');
+    a.className = 'post-row';
+    a.href = item.permalink;
+
+    var meta = document.createElement('div');
+    meta.className = 'post-row-meta';
+    var time = document.createElement('time');
+    time.dateTime = (item.date || '').slice(0, 10);
+    time.textContent = formatDate(item.date);
+    meta.appendChild(time);
+
+    var main = document.createElement('div');
+    main.className = 'post-row-main';
+    var title = document.createElement('h3');
+    title.textContent = item.title;
+    main.appendChild(title);
+    if (item.description) {
+      var desc = document.createElement('p');
+      desc.textContent = item.description;
+      main.appendChild(desc);
+    }
+
+    var go = document.createElement('span');
+    go.className = 'post-row-go';
+    go.setAttribute('aria-hidden', 'true');
+    go.textContent = '→';
+
+    a.appendChild(meta);
+    a.appendChild(main);
+    a.appendChild(go);
+    return a;
+  }
+
+  input.addEventListener('input', function () {
+    var value = input.value.trim();
+    results.textContent = '';
     if (!value) return;
 
-    const matches = search(data, value);
-
+    var matches = fuse.search(value);
     if (!matches.length) {
-      results.innerHTML = '<p id="no-result">No results found.</p>';
+      var none = document.createElement('p');
+      none.className = 'search-empty';
+      none.textContent = 'No results for “' + value + '”.';
+      results.appendChild(none);
       return;
     }
 
-    matches.forEach(({ item }) => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.onclick = () => { window.location.href = item.permalink; };
-
-      const title = document.createElement("a");
-      title.className = "card-title";
-      title.href = item.permalink;
-      title.textContent = item.title;
-
-      const date = document.createElement("div");
-      date.className = "card-date";
-      const d = new Date(item.date);
-      date.textContent = d.toLocaleDateString(undefined, {
-        day: "numeric", month: "long", year: "numeric"
-      });
-
-      card.appendChild(title);
-      card.appendChild(date);
-      results.appendChild(card);
+    var frag = document.createDocumentFragment();
+    matches.forEach(function (match) {
+      frag.appendChild(renderRow(match.item));
     });
+    results.appendChild(frag);
   });
 });

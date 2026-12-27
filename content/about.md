@@ -1,11 +1,12 @@
 ---
 title: "About"
+eyebrow: "Profile"
+description: "Cybersecurity student, Linux user, musician and debater — the longer version."
 aliases:
   - /who
   - /info
 ---
 
-## About Harshdeep Singh
 Hi! I'm **Harshdeep Singh**, a passionate problem solver and tech enthusiast with a deep love for cybersecurity, Linux, and open-source software. I thrive on learning, creating, and sharing knowledge — always pushing the boundaries of what technology can do.
 
 ## Who I Am

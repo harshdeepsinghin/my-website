@@ -1,38 +1,32 @@
-<div class="header" id="name">
-  <h1><a class="heading" href="/">{{ .Site.Params.name }}</a></h1>
-  <nav class="main-pages-links{{ if .IsHome }}-home{{ end }}">
-    <a href="/socials" {{ if eq .RelPermalink "/socials/" }} class="nav-active" {{ end }}>Socials</a> |
-    {{ $pages := slice "posts" "resume" "about" }}
-    {{ range $index, $page := $pages }}
-    {{ if gt $index 0 }} | {{ end }}
-    {{ $p := site.GetPage $page }}
-    {{ if $p }}
-    <a href="{{ $p.RelPermalink }}" {{ if hasPrefix $.RelPermalink $p.RelPermalink }} class="nav-active" {{ end }}>{{
-      $p.Title }}</a>
-    {{ else }}
-    {{ $page | title }}
-    {{ end }}
-    {{ end }}
-  </nav>
-  {{ if not .IsHome }}
-  <nav aria-label="breadcrumb" style="display: flex; justify-content: center;">
-    <div style="font-family: 'Fira Mono', monospace; font-size: 0.95rem;  padding: 0.5rem 1rem;">
-      <span><a href="/">home</a></span>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="{{ "/" | relURL }}" aria-label="{{ .Site.Params.name }} — home">
+      <span class="led" aria-hidden="true"></span>{{ .Site.Params.name }}
+    </a>
 
-      {{ $parts := split (trim .RelPermalink "/") "/" }}
-      {{ $url := "" }}
-      {{ range $index, $part := $parts }}
-      {{ $url = printf "%s/%s" $url $part }}
-      {{ if eq (add $index 1) (len $parts) }}
-      <span style="color:#ccc;"> › {{ $part }}</span>
-      {{ else }}
-      <span> › <a href="{{ $url | relURL }}">{{ $part }}</a></span>
+    <nav class="site-nav" aria-label="Primary">
+      {{ $nav := slice
+        (dict "url" "/posts/" "label" "Posts")
+        (dict "url" "/prompts/" "label" "Prompts")
+        (dict "url" "/resume/" "label" "Résumé")
+        (dict "url" "/about/" "label" "About")
+        (dict "url" "/socials/" "label" "Socials")
+      }}
+      {{ $current := .RelPermalink }}
+      {{ range $nav }}
+        {{ $active := hasPrefix $current .url }}
+        <a class="nav-link{{ if $active }} is-active{{ end }}" href="{{ .url | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .label }}</a>
       {{ end }}
-      {{ end }}
-    </div>
-  </nav>
+    </nav>
 
-  {{ end }}
-
-
-</div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/>
+      </svg>
+    </button>
+  </div>
+</header>

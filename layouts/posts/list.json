@@ -1,9 +1,10 @@
 [
-{{- $pages := .Pages -}}
+{{- $pages := .Pages.ByLastmod.Reverse -}}
 {{- range $index, $page := $pages -}}
   {{- if $index }},{{ end }}
   {
     "title": {{ $page.Title | jsonify }},
+    "description": {{ with $page.Description }}{{ . | jsonify }}{{ else }}{{ $page.Summary | plainify | truncate 140 "…" | jsonify }}{{ end }},
     "content": {{ $page.Plain | jsonify }},
     "date": {{ $page.Date.Format "2006-01-02T15:04:05Z07:00" | jsonify }},
     "permalink": {{ $page.Permalink | jsonify }}

@@ -1,56 +1,65 @@
 {{ define "main" }}
-<div class="content">
-
-    {{ if eq .Type "posts" }}
-        <div class="post-meta-container">
-
-            <!-- Title -->
-            <h1>{{ .Title }}</h1>
-
-            <!-- Date -->
-            <p class="post-meta">
-                Published on {{ .Date.Format "2 January 2006" }}{{ if gt .Lastmod.Unix .Date.Unix }} | Updated on {{ .Lastmod.Format "2 January 2006" }}{{ end }}
-            </p>
-
-            <!-- Categories -->
-            {{ with .Params.categories }}
-                <p class="post-categories">
-                Categories: 
-                {{ range $index, $cat := . }}
-                    {{ if $index }}{{ end }}<a href="{{ "/categories/" | relLangURL }}{{ $cat | urlize }}">[{{ $cat }}]</a>
-                {{ end }}
-                </p>
-            {{ end }}
-
-            <!-- Tags -->
-            {{ with .Params.tags }}
-                <p class="post-tags">
-                Tags: 
-                {{ range $index, $tag := . }}
-                    {{ if $index }}{{ end }}<a href="{{ "/tags/" | relLangURL }}{{ $tag | urlize }}">#{{ $tag }}</a>
-                {{ end }}
-                </p>
-            {{ end }}
+{{ if eq .Section "posts" }}
+<article class="article wrap">
+  <header class="article-head">
+    <a class="back-link" href="{{ "/posts/" | relURL }}">← Posts</a>
+    <p class="eyebrow">{{ .Date.Format "2 January 2006" }}{{ if gt .Lastmod.Unix .Date.Unix }} · Updated {{ .Lastmod.Format "2 January 2006" }}{{ end }} · {{ .ReadingTime }} min read</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="article-lede">{{ . }}</p>{{ end }}
+    {{ with .Params.tags }}
+    <ul class="tag-list" aria-label="Tags">
+      {{ range . }}<li><a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a></li>{{ end }}
+    </ul>
     {{ end }}
+  </header>
 
-    </div>
-
-  <!-- Permalink (optional, usually not shown visibly) -->
-  <!-- <p>{{ .RelPermalink }}</p> -->
-
-  <!-- Resume download logic -->
-  {{ if eq .File.BaseFileName "resume" }}
-    <div class="resume-download-container">
-      <a href="/files/harshdeep-singh-resume.pdf" class="resume-download-button" download>
-        ⬇ Download Resume (PDF)
-      </a>
-    </div>
-  {{ end }}
-
-  <!-- Post Content -->
   <div class="post-body">
     {{ .Content }}
   </div>
 
+  <footer class="article-foot">
+    <a class="back-link" href="{{ "/posts/" | relURL }}">← All posts</a>
+  </footer>
+</article>
+
+{{ else if eq .File.BaseFileName "resume" }}
+<div class="wrap page page-resume">
+  <header class="page-head">
+    <p class="eyebrow">Record</p>
+    <h1>{{ .Title }}</h1>
+    <div class="resume-actions">
+      <a class="btn btn-primary" href="/files/Harshdeep_Singh_Resume_2025.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+      <a class="btn btn-ghost" href="mailto:{{ site.Params.email }}">Email</a>
+      <a class="btn btn-ghost" href="{{ site.Params.github }}" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="{{ site.Params.linkedin }}" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <div class="resume-layout">
+    {{ with .Params.sections }}
+    <aside class="resume-toc" aria-label="On this page">
+      <p class="mono-label">Contents</p>
+      <ul>
+        {{ range . }}<li><a href="#{{ .id }}">{{ .title }}</a></li>{{ end }}
+      </ul>
+    </aside>
+    {{ end }}
+    <div class="post-body resume-body">
+      {{ .Content }}
+    </div>
+  </div>
 </div>
+
+{{ else }}
+<article class="wrap page article">
+  <header class="page-head">
+    {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="article-lede">{{ . }}</p>{{ end }}
+  </header>
+  <div class="post-body">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}
 {{ end }}

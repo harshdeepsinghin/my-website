@@ -1,0 +1,12 @@
+<a class="post-row" href="{{ .RelPermalink }}">
+  <div class="post-row-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+    <span>{{ .ReadingTime }} min read</span>
+    {{ with index .Params.categories 0 }}<span class="post-cat">{{ . }}</span>{{ end }}
+  </div>
+  <div class="post-row-main">
+    <h3>{{ .Title }}</h3>
+    <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 150 "…" }}{{ end }}</p>
+  </div>
+  <span class="post-row-go" aria-hidden="true">→</span>
+</a>

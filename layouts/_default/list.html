@@ -1,37 +1,27 @@
 {{ define "main" }}
-
-  <body>
-  <div class="taxonomy-toggle-buttons">
-    <a href="/tags" class="taxonomy-button {{ if eq .Section "tags" }}active{{ end }}">Tags</a>
-    <a href="/categories" class="taxonomy-button {{ if eq .Section "categories" }}active{{ end }}">Categories</a>
-    <a href="/search" class="taxonomy-button {{ if eq .Section "search" }}active{{ end }}">Search</a>
-  </div>
-
-  <div class="list-content-wrapper">
+<div class="wrap page">
+  <header class="page-head">
+    <p class="eyebrow">{{ if eq .Section "posts" }}Index{{ else }}Archive{{ end }}</p>
     <h1>{{ .Title }}</h1>
+    {{ with .Content }}<p class="page-lede">{{ . | plainify }}</p>{{ end }}
+  </header>
 
-    {{ if .Content }}
-      <div>{{ .Content }}</div>
-    {{ end }}
+  <div class="toolbar">
+    <nav class="toolbar-links" aria-label="Browse">
+      <a href="{{ "/tags/" | relURL }}">Tags</a>
+      <a href="{{ "/categories/" | relURL }}">Categories</a>
+      <a href="{{ "/search/" | relURL }}">Search</a>
+    </nav>
+    <span class="mono-label">{{ len .Pages }} posts</span>
+  </div>
 
-    {{ $paginator := .Paginate (.Pages.ByLastmod.Reverse) 3 }}
+  {{ $paginator := .Paginate (.Pages.ByLastmod.Reverse) 6 }}
+  <div class="post-list">
     {{ range $paginator.Pages }}
-      <div class="card" onclick="location.href='{{ .RelPermalink }}';">
-        <a class="card-title">{{ .Title }}</a>
-        <div class="card-date">Published on {{ .Date.Format "2 January 2006" }}{{ if gt .Lastmod.Unix .Date.Unix }} | Updated on {{ .Lastmod.Format "2 January 2006" }}{{ end }}</div>
-      </div>
-    {{ end }}
-
-    {{ if gt $paginator.TotalPages 1 }}
-      <div class="pagination">
-        {{ if $paginator.HasPrev }}
-          <a href="{{ $paginator.Prev.URL }}">← Prev</a>
-        {{ end }}
-        {{ if $paginator.HasNext }}
-          <a href="{{ $paginator.Next.URL }}">Next →</a>
-        {{ end }}
-      </div>
+      {{ partial "post-row.html" . }}
     {{ end }}
   </div>
-</body>
+
+  {{ partial "pagination.html" (dict "paginator" $paginator) }}
+</div>
 {{ end }}

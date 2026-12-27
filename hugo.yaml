@@ -1,14 +1,19 @@
 baseURL: "https://harshdeepsingh.in/"
-languageCode: "en-us"
+locale: "en-us"
 title: "Harshdeep Singh"
 theme: shellterm
 
 params:
   name: "Harshdeep Singh"
+  role: "Coder, designer, and player of digital and musical signals"
   website: "https://harshdeepsingh.in"
+  description: "Harshdeep Singh — cybersecurity and systems engineering student at UPES Dehradun. Notes on Linux, networks and AI prompts, plus small tools and things built along the way."
+  email: "contact@harshdeepsingh.in"
+  github: "https://github.com/harshdeepsinghin"
+  linkedin: "https://www.linkedin.com/in/harshdeepsinghin/"
   contact:
     - name: "E-mail"
-      url: "mailto:your@email.com"
+      url: "mailto:contact@harshdeepsingh.in"
     - name: "LinkedIn"
       url: "https://www.linkedin.com/in/harshdeepsinghin/"
     - name: "Github"
@@ -20,21 +25,20 @@ security:
     - "text/html"
     - "text/markdown"
 
+build:
+  cleanDestinationDir: true
+
 markup:
   highlight:
-    style: monokai       # Choose from Hugo's supported styles like monokai, dracula, etc.
-    noClasses: false     # Use CSS classes instead of inline styles (better for theming)
-    guessSyntax: true    # Automatically guess language if not specified
-    lineNos: false       # Show line numbers in code blocks (true/false)
+    style: monokai
+    noClasses: true
+    guessSyntax: true
+    lineNos: false
     lineNumbersInTable: true
   goldmark:
+    parser:
+      attribute:
+        block: true
+        title: true
     renderer:
-      unsafe: true       # Allow raw HTML in Markdown
-
-
-cleanDestinationDir: true
-
-outputs:
-  section:
-    - HTML
-    - JSON
+      unsafe: true

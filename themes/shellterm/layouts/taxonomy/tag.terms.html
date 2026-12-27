@@ -1,13 +1,23 @@
 {{ define "main" }}
-  <div class="taxonomy-toggle-buttons">
-    <a href="/tags" class="taxonomy-button {{ if eq .Section "tags" }}active{{ end }}">Tags</a>
-    <a href="/categories" class="taxonomy-button {{ if eq .Section "categories" }}active{{ end }}">Categories</a>
-    <a href="/search" class="taxonomy-button {{ if eq .Section "search" }}active{{ end }}">Search</a>
+<div class="wrap page">
+  <header class="page-head">
+    <p class="eyebrow">Archive</p>
+    <h1>All Tags</h1>
+  </header>
+
+  <div class="toolbar">
+    <nav class="toolbar-links" aria-label="Browse">
+      <a href="{{ "/tags/" | relURL }}" class="is-active" aria-current="page">Tags</a>
+      <a href="{{ "/categories/" | relURL }}">Categories</a>
+      <a href="{{ "/search/" | relURL }}">Search</a>
+    </nav>
+    <span class="mono-label">{{ len .Data.Terms }} tags</span>
   </div>
-  <h1>All Tags</h1>
-  <div class="flex-tags">
-    {{ range .Data.Terms }}
-      <a href="{{ .Page.RelPermalink }}" class="tag-item">#{{ .Page.Title }}</a>
+
+  <div class="term-cloud">
+    {{ range .Data.Terms.Alphabetical }}
+      <a class="term-chip" href="{{ .Page.RelPermalink }}"><span>#{{ .Page.Title }}</span><span class="term-count">{{ .Count }}</span></a>
     {{ end }}
   </div>
+</div>
 {{ end }}
