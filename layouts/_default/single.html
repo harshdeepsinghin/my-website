@@ -65,6 +65,60 @@
   </div>
 </div>
 
+{{ else if eq .File.BaseFileName "socials" }}
+{{ $groups := .Params.groups }}
+<div class="wrap page page-socials" id="socials">
+  <div class="social-grid">
+    <aside class="social-id">
+      <figure class="social-photo">
+        <img src="{{ "images/profile-photo-3.jpeg" | relURL }}" alt="Harshdeep Singh" width="640" height="640">
+      </figure>
+      {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="social-id-lede">{{ . }}</p>{{ end }}
+      <dl class="spec-list social-facts">
+        <div><dt>Now</dt><dd>Privacy Engineer Intern at Razorpay</dd></div>
+        <div><dt>Between</dt><dd>Dehradun ↔ Bengaluru</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd></div>
+      </dl>
+      <div class="social-actions">
+        <a class="btn btn-primary" href="mailto:{{ site.Params.email }}">Email me <span aria-hidden="true">→</span></a>
+        <button type="button" class="btn btn-ghost" id="copy-email" data-email="{{ site.Params.email }}">Copy email</button>
+      </div>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </aside>
+
+    <section class="social-panel" aria-label="Channels">
+      <div class="social-tabs" role="tablist" aria-label="Link categories">
+        {{ range $gi, $group := $groups }}
+        <button type="button" class="social-tab{{ if eq $gi 0 }} is-active{{ end }}" role="tab" id="tab-{{ $group.id }}" aria-controls="panel-{{ $group.id }}" aria-selected="{{ if eq $gi 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $gi 0 }}0{{ else }}-1{{ end }}">{{ $group.label }} <span class="social-count">{{ len $group.items }}</span></button>
+        {{ end }}
+      </div>
+      <div class="social-panels">
+        {{ range $gi, $group := $groups }}
+        <section class="social-pane" id="panel-{{ $group.id }}" role="tabpanel" aria-labelledby="tab-{{ $group.id }}" data-pane="{{ $group.id }}">
+          <p class="social-pane-note">{{ $group.note }}</p>
+          <div class="social-list">
+            {{ range $group.items }}
+            {{ $isMail := hasPrefix .url "mailto:" }}
+            <a class="social-card" href="{{ .url }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
+              <span class="social-code" aria-hidden="true">{{ .code }}</span>
+              <span class="social-card-body">
+                <span class="social-card-title">{{ .title }}</span>
+                <span class="social-card-sub">{{ .sub }}</span>
+                <span class="social-card-note">{{ .note }}</span>
+              </span>
+              <span class="social-go" aria-hidden="true">{{ if $isMail }}→{{ else }}↗{{ end }}</span>
+            </a>
+            {{ end }}
+          </div>
+        </section>
+        {{ end }}
+      </div>
+    </section>
+  </div>
+</div>
+
 {{ else }}
 <article class="wrap page article">
   <header class="page-head">
