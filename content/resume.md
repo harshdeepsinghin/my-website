@@ -51,6 +51,7 @@ Cybersecurity and Systems Engineering undergraduate with strong foundations in l
 
 ## Internships {#internships}
 
+- **Razorpay** — *Privacy Engineer Intern* · Present
 - **Ant Tek, Dehradun** — *Technical Engineering Intern* · Jun 2025 – Jul 2025
   - Automated internal workflow scripts using Bash, improving tooling reliability and reducing repetitive setup effort.
   - Streamlined developer environments through modular provisioning enhancements and Git-based version control.

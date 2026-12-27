@@ -1,29 +1,26 @@
 ---
 title: "About"
 eyebrow: "Profile"
-description: "Cybersecurity student, Linux user, musician and debater — the longer version."
+description: "Privacy Engineer Intern at Razorpay, cybersecurity student, Linux user — the longer version."
 aliases:
   - /who
   - /info
 ---
 
-Hi! I'm **Harshdeep Singh**, a passionate problem solver and tech enthusiast with a deep love for cybersecurity, Linux, and open-source software. I thrive on learning, creating, and sharing knowledge — always pushing the boundaries of what technology can do.
+Hi! I'm **Harshdeep Singh**, a problem solver with a deep love for cybersecurity, privacy, Linux, and open-source software. I thrive on learning, creating, and sharing knowledge — always pushing the boundaries of what technology can do.
 
 ## Who I Am
 
 - A rational thinker and critical problem solver who enjoys tackling complex challenges with logic and creativity.
 - A lifelong learner, constantly exploring new tech, methodologies, and frameworks.
-- An extroverted debater and communicator, confident in public speaking and driven by curiosity.
-- A musician and performer, blending creativity with analytical thinking — from songwriting and rapping to playing guitar, congo, and drums.
+- A Privacy Engineer Intern at Razorpay, studying cybersecurity and systems engineering at UPES Dehradun.
 - An active Linux user and advocate, currently running Arch-based CachyOS with a history of exploring Debian and more.
 
 ## My Passions
 
-- **Cybersecurity:** Diving deep into security research, ethical hacking, and protecting digital ecosystems.
+- **Cybersecurity & Privacy:** Diving deep into security research, privacy engineering, Linux hardening, and protecting digital ecosystems.
 - **Linux & FOSS:** Exploring, customizing, and contributing to free and open-source software communities.
 - **Productivity & Second Brain:** Mastering note-taking, organization, and knowledge management to optimize learning and execution.
-- **Music & Dance:** Creative outlets that keep me balanced and inspired.
-- **Debating & Socializing:** Engaging in meaningful discussions and constantly sharpening my communication skills.
 
 
 ## Skills & Expertise
@@ -45,6 +42,8 @@ I believe in **practicality and logic over emotion** when solving problems. Cons
 - Qualified for Dance India Dance auditions twice in Dehradun and Delhi.
 - A runner-up in group dance competitions at Uurja Fest and DIT Fest.
 - Enjoy skating and educating others as a hobby.
+- Play guitar, congo and drums, and write songs and raps.
+- Enjoy long discussions and hearing multiple perspectives on a topic.
 
 Feel free to connect or explore my projects and knowledge base. I’m always open to collaborations, learning opportunities, and new conversations.
 
