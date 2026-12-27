@@ -17,8 +17,5 @@
   {{ if (findRE "<pre" .Content 1) }}
     <script src="{{ "js/copy-code-button.js" | relURL }}" defer></script>
   {{ end }}
-  {{ if .IsHome }}
-    <script src="{{ "js/signal.js" | relURL }}" defer></script>
-  {{ end }}
 </body>
 </html>
