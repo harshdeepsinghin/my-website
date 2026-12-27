@@ -14,6 +14,11 @@
   {{ partial "footer.html" . }}
 
   <script src="{{ "js/theme.js" | relURL }}" defer></script>
+  {{ if .IsHome }}
+    <script src="{{ "js/hero.js" | relURL }}" defer></script>
+  {{ end }}
+  <script src="{{ "js/reveal.js" | relURL }}" defer></script>
+  <script src="{{ "js/cursor.js" | relURL }}" defer></script>
   {{ if (findRE "<pre" .Content 1) }}
     <script src="{{ "js/copy-code-button.js" | relURL }}" defer></script>
   {{ end }}

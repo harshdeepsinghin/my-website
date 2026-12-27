@@ -6,10 +6,25 @@
     <p class="eyebrow">{{ .Date.Format "2 January 2006" }}{{ if gt .Lastmod.Unix .Date.Unix }} · Updated {{ .Lastmod.Format "2 January 2006" }}{{ end }} · {{ .ReadingTime }} min read</p>
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="article-lede">{{ . }}</p>{{ end }}
-    {{ with .Params.tags }}
-    <ul class="tag-list" aria-label="Tags">
-      {{ range . }}<li><a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a></li>{{ end }}
-    </ul>
+    {{ if or .Params.categories .Params.tags }}
+    <div class="term-row">
+      {{ with .Params.categories }}
+      <div class="term-group">
+        <span class="term-label">Category</span>
+        <ul class="tag-list" aria-label="Categories">
+          {{ range . }}<li><a class="term term-cat" href="{{ "/categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a></li>{{ end }}
+        </ul>
+      </div>
+      {{ end }}
+      {{ with .Params.tags }}
+      <div class="term-group">
+        <span class="term-label">Tags</span>
+        <ul class="tag-list" aria-label="Tags">
+          {{ range . }}<li><a class="term" href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a></li>{{ end }}
+        </ul>
+      </div>
+      {{ end }}
+    </div>
     {{ end }}
   </header>
 
