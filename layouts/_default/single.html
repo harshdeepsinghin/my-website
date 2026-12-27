@@ -102,7 +102,7 @@
             {{ range $group.items }}
             {{ $isMail := hasPrefix .url "mailto:" }}
             <a class="social-card" href="{{ .url }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
-              <span class="social-code" aria-hidden="true">{{ .code }}</span>
+              <span class="social-code" aria-hidden="true">{{ partial "social-icon.html" .icon }}</span>
               <span class="social-card-body">
                 <span class="social-card-title">{{ .title }}</span>
                 <span class="social-card-sub">{{ .sub }}</span>
