@@ -45,3 +45,5 @@ yarn-error.log*
 # Git
 *.orig
 *.rej
+# Cloudflare Wrangler local state
+.wrangler/
