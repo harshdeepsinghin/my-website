@@ -20,7 +20,7 @@
         <button type="button" class="rot-tab" data-i="1" aria-pressed="false">low-bandwidth systems</button>
         <button type="button" class="rot-tab" data-i="2" aria-pressed="false">Linux &amp; tooling</button>
       </div>
-      <p class="hero-lede">Privacy Engineer Intern at Razorpay, and a cybersecurity &amp; systems engineering student at UPES Dehradun. I write about Linux, networks and AI prompts, and build small tools for constrained systems.</p>
+      <p class="hero-lede">Privacy Engineer Intern at Razorpay, and a cybersecurity &amp; systems engineering student at UPES Dehradun. I write about Linux, networks and privacy, and build small tools for constrained systems.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="{{ "/posts/" | relURL }}">Read the posts <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/files/Harshdeep_Singh_Resume_2025.pdf" download>Download résumé <span aria-hidden="true">↓</span></a>
@@ -61,22 +61,23 @@
 <section class="section wrap">
   <div class="feature-panel">
     <div class="feature-copy">
-      <p class="eyebrow">02 / Prompt lab</p>
-      <h2>A small library of prompts I actually use.</h2>
-      <p>Syllabus breakdowns, previous-year-question analysis, spaced revision, documentation. Fill the blanks, copy the result, or send it straight to ChatGPT, Perplexity or Phind.</p>
-      <a class="btn btn-primary" href="{{ "/prompts/" | relURL }}">Open the prompt lab <span aria-hidden="true">→</span></a>
+      <p class="eyebrow">02 / Projects</p>
+      <h2>Small tools that started as complaints.</h2>
+      <p>Eight public repositories — a macOS break app, a browser-extension risk auditor, a local-first Instagram export reader, a scanner-triage CLI — laid out as the diff between what annoyed me and what I built back.</p>
+      <a class="btn btn-primary" href="{{ "/projects/" | relURL }}">See the projects <span aria-hidden="true">→</span></a>
     </div>
     <div class="feature-demo" aria-hidden="true">
-      <div class="demo-bar"><span>syllabus-skimming.md</span><span>Study</span></div>
-      <pre class="demo-code">Act as a <span class="tok-var">{{ "{{subject}}" }}</span> expert and guide me
-through my syllabus...
-
-<span class="tok-faint">Here is my syllabus:</span>
-<span class="tok-var">{{ "{{syllabus}}" }}</span></pre>
+      <div class="demo-bar"><span>ekpause.diff</span><span>+ shipped</span></div>
+      <pre class="demo-code"><span class="tok-faint">--- before</span>
+<span class="tok-minus">- eyes glued to the screen at 2am</span>
+<span class="tok-faint">+++ after</span>
+<span class="tok-plus">+ a 20-20-20 break app that stays quiet</span>
+<span class="tok-var">  during calls and full-screen video</span></pre>
       <div class="demo-foot">
-        <span class="chip">ChatGPT</span>
-        <span class="chip">Perplexity</span>
-        <span class="chip">Phind</span>
+        <span class="chip">8 repos</span>
+        <span class="chip">Swift</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">Python</span>
       </div>
     </div>
   </div>

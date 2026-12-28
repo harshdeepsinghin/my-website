@@ -65,49 +65,150 @@
   </div>
 </div>
 
+{{ else if eq .File.BaseFileName "projects" }}
+{{ $projects := .Params.projects }}
+<div class="wrap page page-projects" id="projects">
+  <header class="pr-hero">
+    <div class="pr-top">
+      <span class="eyebrow">{{ with .Params.eyebrow }}{{ . }} · {{ end }}{{ len $projects }} files changed</span>
+      <a class="pr-gh" href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">@harshdeepsinghin on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    <h1 class="pr-title" aria-label="Things I got tired of — things I built instead">
+      <del class="pr-title-del"><span class="pr-sign" aria-hidden="true">−</span> things I got tired of</del>
+      <ins class="pr-title-add"><span class="pr-sign" aria-hidden="true">+</span> things I built instead</ins>
+    </h1>
+    {{ with .Description }}<p class="pr-lede">{{ . }}</p>{{ end }}
+    <p class="pr-meta"><span>{{ len $projects }} repositories</span><span>2025–2026</span><span>public on GitHub</span></p>
+  </header>
+
+  <div class="pr-layout">
+    <aside class="pr-rail" aria-label="Project index">
+      <div class="pr-rail-head"><span>Files changed</span><b>{{ len $projects }}</b></div>
+      <nav class="pr-files-nav" aria-label="Projects on this page">
+        {{ range $i, $p := $projects }}
+        <a class="rail-link{{ if eq $i 0 }} is-active{{ end }}" href="#file-{{ $p.slug }}" data-rail="{{ $p.slug }}"{{ if eq $i 0 }} aria-current="location"{{ end }}>
+          <span class="rail-num">{{ printf "%02d" (add $i 1) }}</span>
+          <span class="rail-name">{{ $p.name }}</span>
+          <span class="rail-lang">{{ $p.lang }}</span>
+        </a>
+        {{ end }}
+      </nav>
+      <div class="pr-view" role="group" aria-label="Diff view">
+        <button type="button" class="pr-view-btn is-on" data-view-btn="split" aria-pressed="true">Split</button>
+        <button type="button" class="pr-view-btn" data-view-btn="unified" aria-pressed="false">Unified</button>
+      </div>
+      <p class="pr-rail-note">Switch between split and unified. On narrow screens the diff always reads top to bottom.</p>
+    </aside>
+
+    <div class="pr-files" data-view="split">
+      {{ range $i, $p := $projects }}
+      <article class="hunk" id="file-{{ $p.slug }}" data-reveal>
+        <header class="hunk-head">
+          <div class="hunk-title">
+            <span class="hunk-num">{{ printf "%02d" (add $i 1) }}</span>
+            <h2 class="hunk-name">{{ $p.name }}</h2>
+          </div>
+          <div class="hunk-meta">
+            <span>{{ $p.lang }}</span>
+            <span>{{ $p.year }}</span>
+            {{ with $p.license }}<span>{{ . }}</span>{{ end }}
+            {{ with $p.live }}<span class="hunk-live">Live</span>{{ end }}
+          </div>
+        </header>
+        <div class="hunk-diff">
+          <div class="diff-side diff-before">
+            <span class="diff-sign" aria-hidden="true">−</span>
+            <div class="diff-copy">
+              <span class="diff-label">Before</span>
+              <del>{{ $p.before }}</del>
+            </div>
+          </div>
+          <div class="diff-side diff-after">
+            <span class="diff-sign" aria-hidden="true">+</span>
+            <div class="diff-copy">
+              <span class="diff-label">After</span>
+              <ins>{{ $p.after }}</ins>
+            </div>
+          </div>
+        </div>
+        <div class="hunk-body">
+          <p class="hunk-note">{{ $p.note }}</p>
+          <div class="hunk-foot">
+            <ul class="hunk-stack" aria-label="Stack">
+              {{ range $p.stack }}<li>{{ . }}</li>{{ end }}
+            </ul>
+            <div class="hunk-links">
+              {{ with $p.live }}<a class="pr-link pr-link-dark" href="{{ . }}" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>{{ end }}
+              {{ with $p.url }}<a class="pr-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>{{ end }}
+            </div>
+          </div>
+        </div>
+      </article>
+      {{ end }}
+
+      <footer class="pr-end">
+        <span class="pr-end-sign" aria-hidden="true">+</span>
+        <div>
+          <p class="pr-end-kicker">End of diff</p>
+          <p class="pr-end-text">{{ len $projects }} files changed. The rest of the shelf — forks, experiments and dotfiles — lives on <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>.</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>
+
 {{ else if eq .File.BaseFileName "socials" }}
 {{ $groups := .Params.groups }}
 {{ $total := 0 }}
-{{ range $groups }}{{ $total = add $total (len .items) }}{{ end }}
+{{ range $groups }}{{ range .items }}{{ if .url }}{{ $total = add $total 1 }}{{ end }}{{ end }}{{ end }}
 <div class="wrap page page-socials" id="socials">
   <header class="page-head social-head">
-    {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    {{ if or .Params.eyebrow (gt $total 0) }}
+    <p class="eyebrow">{{ with .Params.eyebrow }}{{ . }}{{ if gt $total 0 }} · {{ end }}{{ end }}{{ if gt $total 0 }}{{ $total }} {{ if eq $total 1 }}link{{ else }}links{{ end }}{{ end }}</p>
+    {{ end }}
     <h1>{{ .Title }}</h1>
     {{ with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
   </header>
 
-  <div class="social-bar">
-    <span>Sticker tape · <b>{{ $total }} links</b></span>
-    <span>Square = work · Pill = personal · Ticket = channels</span>
-  </div>
-
+  {{ if gt $total 0 }}
   <div class="m-rolls">
-    {{ range $group := $groups }}
-    {{ $icon := $group.tab_icon }}{{ if not $icon }}{{ $icon = (index $group.items 0).icon }}{{ end }}
-    <section class="m-roll" id="{{ $group.id }}" aria-labelledby="roll-{{ $group.id }}">
+    {{ range $i, $group := $groups }}
+    {{ $count := 0 }}{{ range $group.items }}{{ if .url }}{{ $count = add $count 1 }}{{ end }}{{ end }}
+    {{ if gt $count 0 }}
+    {{ $gid := or $group.id (printf "group-%d" (add $i 1)) }}
+    {{ $icon := or $group.tab_icon "briefcase" }}
+    {{ $label := or $group.label $gid }}
+    <section class="m-roll" id="{{ $gid }}" aria-labelledby="roll-{{ $gid }}">
       <div class="m-tab">
         <span class="m-tab-ico" aria-hidden="true">{{ partial "social-icon.html" $icon }}</span>
-        <b id="roll-{{ $group.id }}">{{ $group.label }}</b>
-        <small>{{ len $group.items }} stickers</small>
+        <b id="roll-{{ $gid }}">{{ $label }}</b>
+        <small>{{ $count }} {{ if eq $count 1 }}link{{ else }}links{{ end }}</small>
         {{ with $group.note }}<span class="sr-only">{{ . }}</span>{{ end }}
       </div>
       <div class="m-strip">
         {{ range $item := $group.items }}
+        {{ if $item.url }}
         {{ $isMail := hasPrefix $item.url "mailto:" }}
         {{ $cls := "ms" }}
-        {{ if eq $group.id "personal" }}{{ $cls = printf "%s ms-pill" $cls }}{{ end }}
-        {{ if eq $group.id "communities" }}{{ $cls = printf "%s ms-ticket" $cls }}{{ end }}
+        {{ if eq $gid "personal" }}{{ $cls = printf "%s ms-pill" $cls }}{{ end }}
         {{ if $isMail }}{{ $cls = printf "%s ms-dark" $cls }}{{ end }}
-        <a class="{{ $cls }}" href="{{ $item.url }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        {{ $tone := or $item.tone (add (mod $i 8) 1) }}
+        <a class="{{ $cls }}" data-tone="{{ $tone }}" href="{{ $item.url }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
           <span class="ms-ico" aria-hidden="true">{{ partial "social-icon.html" (or $item.icon "mail") }}</span>
-          <span class="ms-txt"><b>{{ $item.title }}</b><small>{{ $item.sub }}</small></span>
+          <span class="ms-txt"><b>{{ or $item.title $item.url }}</b>{{ with $item.sub }}<small title="{{ . }}">{{ . }}</small>{{ end }}</span>
+          {{ if not $isMail }}<span class="ms-go" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>{{ end }}
           {{ with $item.note }}<span class="sr-only"> — {{ . }}</span>{{ end }}
         </a>
+        {{ end }}
         {{ end }}
       </div>
     </section>
     {{ end }}
+    {{ end }}
   </div>
+  {{ else }}
+  <p class="social-empty">No links here yet — say hello at <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+  {{ end }}
 </div>
 
 {{ else }}
