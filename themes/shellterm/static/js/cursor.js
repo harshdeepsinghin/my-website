@@ -22,7 +22,7 @@
     return !!(el && el.closest && el.closest('input, textarea, select, [contenteditable="true"]'));
   }
   function overLink(el) {
-    return !!(el && el.closest && el.closest('a, button, [role="button"], summary, label, .post-row, .social-card'));
+    return !!(el && el.closest && el.closest('a, button, [role="button"], summary, label, .post-row'));
   }
   function show() {
     if (shown) return;

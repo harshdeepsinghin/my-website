@@ -67,55 +67,46 @@
 
 {{ else if eq .File.BaseFileName "socials" }}
 {{ $groups := .Params.groups }}
+{{ $total := 0 }}
+{{ range $groups }}{{ $total = add $total (len .items) }}{{ end }}
 <div class="wrap page page-socials" id="socials">
-  <div class="social-grid">
-    <aside class="social-id">
-      <figure class="social-photo">
-        <img src="{{ "images/profile-photo-3.jpeg" | relURL }}" alt="Harshdeep Singh" width="640" height="640">
-      </figure>
-      {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
-      <h1>{{ .Title }}</h1>
-      {{ with .Description }}<p class="social-id-lede">{{ . }}</p>{{ end }}
-      <dl class="spec-list social-facts">
-        <div><dt>Now</dt><dd>Privacy Engineer Intern at Razorpay</dd></div>
-        <div><dt>Between</dt><dd>Dehradun ↔ Bengaluru</dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd></div>
-      </dl>
-      <div class="social-actions">
-        <a class="btn btn-primary" href="mailto:{{ site.Params.email }}">Email me <span aria-hidden="true">→</span></a>
-        <button type="button" class="btn btn-ghost" id="copy-email" data-email="{{ site.Params.email }}">Copy email</button>
-      </div>
-      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-    </aside>
+  <header class="page-head social-head">
+    {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="page-lede">{{ . }}</p>{{ end }}
+  </header>
 
-    <section class="social-panel" aria-label="Channels">
-      <div class="social-tabs" role="tablist" aria-label="Link categories">
-        {{ range $gi, $group := $groups }}
-        <button type="button" class="social-tab{{ if eq $gi 0 }} is-active{{ end }}" role="tab" id="tab-{{ $group.id }}" aria-controls="panel-{{ $group.id }}" aria-selected="{{ if eq $gi 0 }}true{{ else }}false{{ end }}" tabindex="{{ if eq $gi 0 }}0{{ else }}-1{{ end }}">{{ $group.label }} <span class="social-count">{{ len $group.items }}</span></button>
-        {{ end }}
+  <div class="social-bar">
+    <span>Sticker tape · <b>{{ $total }} links</b></span>
+    <span>Square = work · Pill = personal · Ticket = channels</span>
+  </div>
+
+  <div class="m-rolls">
+    {{ range $group := $groups }}
+    {{ $icon := $group.tab_icon }}{{ if not $icon }}{{ $icon = (index $group.items 0).icon }}{{ end }}
+    <section class="m-roll" id="{{ $group.id }}" aria-labelledby="roll-{{ $group.id }}">
+      <div class="m-tab">
+        <span class="m-tab-ico" aria-hidden="true">{{ partial "social-icon.html" $icon }}</span>
+        <b id="roll-{{ $group.id }}">{{ $group.label }}</b>
+        <small>{{ len $group.items }} stickers</small>
+        {{ with $group.note }}<span class="sr-only">{{ . }}</span>{{ end }}
       </div>
-      <div class="social-panels">
-        {{ range $gi, $group := $groups }}
-        <section class="social-pane" id="panel-{{ $group.id }}" role="tabpanel" aria-labelledby="tab-{{ $group.id }}" data-pane="{{ $group.id }}">
-          <p class="social-pane-note">{{ $group.note }}</p>
-          <div class="social-list">
-            {{ range $group.items }}
-            {{ $isMail := hasPrefix .url "mailto:" }}
-            <a class="social-card" href="{{ .url }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
-              <span class="social-code" aria-hidden="true">{{ partial "social-icon.html" .icon }}</span>
-              <span class="social-card-body">
-                <span class="social-card-title">{{ .title }}</span>
-                <span class="social-card-sub">{{ .sub }}</span>
-                <span class="social-card-note">{{ .note }}</span>
-              </span>
-              <span class="social-go" aria-hidden="true">{{ if $isMail }}→{{ else }}↗{{ end }}</span>
-            </a>
-            {{ end }}
-          </div>
-        </section>
+      <div class="m-strip">
+        {{ range $item := $group.items }}
+        {{ $isMail := hasPrefix $item.url "mailto:" }}
+        {{ $cls := "ms" }}
+        {{ if eq $group.id "personal" }}{{ $cls = printf "%s ms-pill" $cls }}{{ end }}
+        {{ if eq $group.id "communities" }}{{ $cls = printf "%s ms-ticket" $cls }}{{ end }}
+        {{ if $isMail }}{{ $cls = printf "%s ms-dark" $cls }}{{ end }}
+        <a class="{{ $cls }}" href="{{ $item.url }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
+          <span class="ms-ico" aria-hidden="true">{{ partial "social-icon.html" (or $item.icon "mail") }}</span>
+          <span class="ms-txt"><b>{{ $item.title }}</b><small>{{ $item.sub }}</small></span>
+          {{ with $item.note }}<span class="sr-only"> — {{ . }}</span>{{ end }}
+        </a>
         {{ end }}
       </div>
     </section>
+    {{ end }}
   </div>
 </div>
 

@@ -17,9 +17,6 @@
   {{ if .IsHome }}
     <script src="{{ "js/hero.js" | relURL }}" defer></script>
   {{ end }}
-  {{ if and .File (eq .File.BaseFileName "socials") }}
-    <script src="{{ "js/socials.js" | relURL }}" defer></script>
-  {{ end }}
   <script src="{{ "js/reveal.js" | relURL }}" defer></script>
   <script src="{{ "js/cursor.js" | relURL }}" defer></script>
   {{ if (findRE "<pre" .Content 1) }}

@@ -11,6 +11,7 @@ aliases:
 groups:
   - id: professional
     label: Professional
+    tab_icon: "mail"
     note: "Work, code and the reliable inbox."
     items:
       - title: Email
@@ -35,6 +36,7 @@ groups:
         icon: "instagram"
   - id: personal
     label: Personal
+    tab_icon: "telegram"
     note: "Direct lines and what's on repeat."
     items:
       - title: Telegram
@@ -54,6 +56,7 @@ groups:
         icon: "spotify"
   - id: communities
     label: Communities
+    tab_icon: "terminal"
     note: "Telegram channels I run."
     items:
       - title: LinuxWale
