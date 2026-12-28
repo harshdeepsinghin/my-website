@@ -1,4 +1,6 @@
 ---
+sitemap:
+  disable: true
 title: "Text Concatenation"
 description: "Combine multiple conversation texts into one file without modifications"
 category: "Productivity"

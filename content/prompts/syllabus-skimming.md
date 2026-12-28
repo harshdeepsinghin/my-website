@@ -1,4 +1,6 @@
 ---
+sitemap:
+  disable: true
 title: "Syllabus Skimming"
 description: "Get a quick overview of each topic in your syllabus before deep study"
 category: "Study"

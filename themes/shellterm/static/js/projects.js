@@ -26,24 +26,62 @@
   var list = document.querySelectorAll('[data-rail]');
   Array.prototype.forEach.call(list, function (a) { links[a.getAttribute('data-rail')] = a; });
   var hunks = Array.prototype.slice.call(document.querySelectorAll('.pr-files .hunk[id]'));
-  if (!hunks.length || !('IntersectionObserver' in window)) return;
+  var nav = document.querySelector('.pr-files-nav');
+  if (!hunks.length) return;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function centerPill(link) {
+    if (!nav || nav.scrollWidth <= nav.clientWidth + 1) return;
+    var left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+    if (nav.scrollTo) nav.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  var lastSlug = null;
   function activate(slug) {
+    if (slug === lastSlug) return;
+    lastSlug = slug;
     Object.keys(links).forEach(function (k) {
       var on = k === slug;
       links[k].classList.toggle('is-active', on);
-      if (on) links[k].setAttribute('aria-current', 'location');
-      else links[k].removeAttribute('aria-current');
+      if (on) {
+        links[k].setAttribute('aria-current', 'location');
+        centerPill(links[k]);
+      } else {
+        links[k].removeAttribute('aria-current');
+      }
     });
   }
 
-  var io = new IntersectionObserver(function (entries) {
-    var best = null;
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      if (!best || en.boundingClientRect.top < best.boundingClientRect.top) best = en;
+  function spy() {
+    ticking = false;
+    var line = window.innerHeight * 0.38;
+    var current = hunks[0];
+    for (var i = 0; i < hunks.length; i++) {
+      if (hunks[i].getBoundingClientRect().top <= line) current = hunks[i];
+    }
+    activate(current.id.replace(/^file-/, ''));
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(spy);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(spy);
+    }
+  });
+  /* A click moves to the anchor before the scroll handler fires; sync right away. */
+  Array.prototype.forEach.call(list, function (a) {
+    a.addEventListener('click', function () {
+      lastSlug = null;
+      var slug = a.getAttribute('data-rail');
+      activate(slug);
     });
-    if (best) activate(best.target.id.replace(/^file-/, ''));
-  }, { rootMargin: '-16% 0px -58% 0px', threshold: 0 });
-  hunks.forEach(function (h) { io.observe(h); });
+  });
+  spy();
 })();

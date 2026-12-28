@@ -186,13 +186,13 @@
         {{ with $group.note }}<span class="sr-only">{{ . }}</span>{{ end }}
       </div>
       <div class="m-strip">
-        {{ range $item := $group.items }}
+        {{ range $j, $item := $group.items }}
         {{ if $item.url }}
         {{ $isMail := hasPrefix $item.url "mailto:" }}
         {{ $cls := "ms" }}
         {{ if eq $gid "personal" }}{{ $cls = printf "%s ms-pill" $cls }}{{ end }}
         {{ if $isMail }}{{ $cls = printf "%s ms-dark" $cls }}{{ end }}
-        {{ $tone := or $item.tone (add (mod $i 8) 1) }}
+        {{ $tone := or $item.tone (add (mod $j 8) 1) }}
         <a class="{{ $cls }}" data-tone="{{ $tone }}" href="{{ $item.url }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
           <span class="ms-ico" aria-hidden="true">{{ partial "social-icon.html" (or $item.icon "mail") }}</span>
           <span class="ms-txt"><b>{{ or $item.title $item.url }}</b>{{ with $item.sub }}<small title="{{ . }}">{{ . }}</small>{{ end }}</span>

@@ -1,4 +1,6 @@
 ---
+sitemap:
+  disable: true
 title: "Random Topic Revision"
 description: "Practice spaced repetition with random topic selection from your syllabus"
 category: "Study"

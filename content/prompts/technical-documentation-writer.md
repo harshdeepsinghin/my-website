@@ -1,4 +1,6 @@
 ---
+sitemap:
+  disable: true
 title: "Technical Documentation Writer"
 description: "Get help writing professional documentation for your projects"
 category: "Development"

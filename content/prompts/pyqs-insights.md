@@ -1,4 +1,6 @@
 ---
+sitemap:
+  disable: true
 title: "PYQs Insights"
 description: "Analyze Previous Year Questions to identify important topics and trends"
 category: "Study"

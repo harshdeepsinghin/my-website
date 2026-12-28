@@ -1,0 +1,13 @@
+{
+  "name": "harshdeepsingh-dev",
+  "compatibility_date": "2026-08-22",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "dev.harshdeepsingh.in", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}

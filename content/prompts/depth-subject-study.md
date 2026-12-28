@@ -1,4 +1,6 @@
 ---
+sitemap:
+  disable: true
 title: "Depth Subject Study"
 description: "Deep dive into each syllabus topic with detailed explanations and critical thinking"
 category: "Study"

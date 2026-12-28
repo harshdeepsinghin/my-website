@@ -1,4 +1,6 @@
 ---
+sitemap:
+  disable: true
 title: "Syllabus to Tasks"
 description: "Break down any syllabus into actionable Markdown task lists"
 category: "Study"

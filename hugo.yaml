@@ -26,7 +26,11 @@ security:
     - "text/markdown"
 
 build:
-  cleanDestinationDir: true
+  cleanDestinationDir:
+    enable: true
+
+ignoreFiles:
+  - '\.DS_Store$'
 
 markup:
   highlight:

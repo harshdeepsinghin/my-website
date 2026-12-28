@@ -1,7 +1,7 @@
 ---
 title: "Projects"
 eyebrow: "Pull request"
-description: "Eight public repositories, each one a diff: the thing that got in the way on the left, the tool I built back on the right."
+description: "Eight public repositories, each one a diff: the annoyance first, what shipped after."
 aliases:
   - /work
 projects:
@@ -26,18 +26,18 @@ projects:
     url: "https://github.com/harshdeepsinghin/extension-audit"
     before: "You install a browser extension because it's useful — with no real idea what else it can read."
     after: "A self-hosted auditor that scans any Chrome extension by Web Store ID, CRX/ZIP or raw manifest, reads its permissions and shipped JavaScript, and gives a transparent 0–100 risk score."
-    note: "Organization mode imports a roster and maps risk to the people carrying it, with a recommended action per extension. Every scoring weight is written down."
+    note: "Import an employee roster (CSV) and see who carries the riskiest extension footprint, with a recommended action per extension. Every scoring weight is written down."
 
   - slug: "backscroll"
     name: "BackScroll"
     lang: "TypeScript"
     year: "2026"
     license: "AGPL-3.0"
-    stack: ["React", "TypeScript", "Local-first", "Statistics"]
+    stack: ["React", "Vite", "TypeScript", "Ollama"]
     url: "https://github.com/harshdeepsinghin/backscroll"
     before: "Instagram hands you a data export and calls it your data. Most tools only count what's in it."
     after: "BackScroll reads the export on your device and works out what the records mean — searches, creators, link domains and your own words — with every claim tagged Fact, Pattern or Inference and tied to its evidence."
-    note: "No account and no upload. Repairs Devanagari, Tamil, Arabic, CJK and Hinglish text, and can run model-free or with a hosted model or a local Ollama server."
+    note: "No account; analysis stays on your device. Nothing leaves the tab unless you connect a model. Repairs Devanagari, Tamil, Arabic, CJK and Hinglish text, and can run model-free or with a hosted model or a local Ollama server."
 
   - slug: "queryjump"
     name: "QueryJump"
@@ -90,6 +90,6 @@ projects:
     stack: ["Next.js 15", "React 19", "TypeScript", "Tailwind"]
     url: "https://github.com/harshdeepsinghin/LinuxWaleWebsite"
     before: "A Linux community needs a home, and “Why windows, when we have doors?” deserves more than a link dump."
-    after: "A community site for LinuxWale with an animated terminal welcome, beginner resources and room for FOSS notes — built on Next.js 15 and React 19."
+    after: "A community site for LinuxWale with Home, About, Services and Contact pages, an animated terminal welcome and a font-switching title — built on Next.js 15 and React 19."
     note: "Built for the LinuxWale community. The source is the artifact here — no deployed URL is listed on the repo."
 ---
