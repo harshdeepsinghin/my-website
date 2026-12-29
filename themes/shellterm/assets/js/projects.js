@@ -60,6 +60,9 @@
         links[k].removeAttribute('aria-current');
       }
     });
+    hunks.forEach(function (h) {
+      h.classList.toggle('is-focus', h.id === 'file-' + slug);
+    });
   }
 
   function spy() {
@@ -93,5 +96,13 @@
       activate(slug);
     });
   });
+  /* Touching or keyboard-focusing a card makes it the clear, selected one. */
+  hunks.forEach(function (h) {
+    var slug = h.id.replace(/^file-/, '');
+    function focusCard() { if (lastSlug !== slug) activate(slug); }
+    h.addEventListener('pointerdown', focusCard);
+    h.addEventListener('focusin', focusCard);
+  });
   spy();
+  files.classList.add('has-focus');
 })();
