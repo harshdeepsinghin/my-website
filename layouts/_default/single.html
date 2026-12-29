@@ -83,7 +83,11 @@
 
   <div class="pr-layout">
     <aside class="pr-rail" aria-label="Project index">
-      <div class="pr-rail-head"><span>Files changed</span><span class="pr-progress"><b data-pr-current>01</b> / {{ printf "%02d" (len $projects) }}</span></div>
+      <div class="pr-rail-progress" aria-hidden="true"><span data-pr-bar></span></div>
+      <div class="pr-rail-head">
+        <span class="pr-rail-label"><span class="pr-label-d">Files changed</span><span class="pr-label-m">Projects</span></span>
+        <span class="pr-progress"><b data-pr-current>01</b> / {{ printf "%02d" (len $projects) }}</span>
+      </div>
       <nav class="pr-files-nav" aria-label="Projects on this page">
         {{ range $i, $p := $projects }}
         <a class="rail-link{{ if eq $i 0 }} is-active{{ end }}" href="#file-{{ $p.slug }}" data-rail="{{ $p.slug }}"{{ if eq $i 0 }} aria-current="location"{{ end }}>
@@ -93,11 +97,7 @@
         </a>
         {{ end }}
       </nav>
-      <div class="pr-view" role="group" aria-label="Diff view">
-        <button type="button" class="pr-view-btn is-on" data-view-btn="split" aria-pressed="true">Split</button>
-        <button type="button" class="pr-view-btn" data-view-btn="unified" aria-pressed="false">Unified</button>
-      </div>
-      <p class="pr-rail-note">Scroll settles each file under the rail. Split and unified switch the diff.</p>
+      <p class="pr-rail-note">Scroll settles each project in the centre. The rail tracks where you are.</p>
     </aside>
 
     <div class="pr-files" data-view="split">
