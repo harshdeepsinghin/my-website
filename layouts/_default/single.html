@@ -176,49 +176,39 @@
   </header>
 
   {{ if gt $total 0 }}
-  <div class="px-rack">
-    <div class="px-top">
-      <span class="px-brand">Elsewhere exchange</span>
-      <span class="px-top-meta">{{ $total }} lines · {{ len $groups }} boards</span>
-    </div>
-    <div class="px-boards">
-      {{ range $i, $group := $groups }}
-      {{ $count := 0 }}{{ range $group.items }}{{ if .url }}{{ $count = add $count 1 }}{{ end }}{{ end }}
-      {{ if gt $count 0 }}
-      {{ $gid := or $group.id (printf "group-%d" (add $i 1)) }}
-      {{ $icon := or $group.tab_icon "briefcase" }}
-      {{ $label := or $group.label $gid }}
-      <section class="px-board" id="{{ $gid }}" aria-labelledby="board-{{ $gid }}">
-        <header class="px-board-head">
-          <span class="px-board-ico" aria-hidden="true">{{ partial "social-icon.html" $icon }}</span>
-          <h2 class="px-board-title" id="board-{{ $gid }}">{{ $label }}</h2>
-          <span class="px-board-count">{{ $count }} {{ if eq $count 1 }}line{{ else }}lines{{ end }}</span>
-          {{ with $group.note }}<p class="px-board-note">{{ . }}</p>{{ end }}
-        </header>
-        <div class="px-lines">
-          {{ range $j, $item := $group.items }}
-          {{ if $item.url }}
-          {{ $isMail := hasPrefix $item.url "mailto:" }}
-          {{ $tone := or $item.tone (add (mod $j 8) 1) }}
-          <a class="px-line" data-tone="{{ $tone }}" href="{{ $item.url }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
-            <span class="px-jack" aria-hidden="true">{{ partial "social-icon.html" (or $item.icon "mail") }}</span>
-            <span class="px-tag">
-              <span class="px-tag-copy">
-                <b>{{ or $item.title $item.url }}</b>
-                {{ with $item.sub }}<small title="{{ . }}">{{ . }}</small>{{ end }}
-              </span>
-              <span class="px-end" aria-hidden="true">{{ if $isMail }}→{{ else }}↗{{ end }}</span>
-            </span>
-            {{ if not $isMail }}<span class="sr-only"> (opens in new tab)</span>{{ end }}
-            {{ with $item.note }}<span class="sr-only"> — {{ . }}</span>{{ end }}
-          </a>
-          {{ end }}
-          {{ end }}
-        </div>
-      </section>
-      {{ end }}
-      {{ end }}
-    </div>
+  <div class="m-rolls">
+    {{ range $i, $group := $groups }}
+    {{ $count := 0 }}{{ range $group.items }}{{ if .url }}{{ $count = add $count 1 }}{{ end }}{{ end }}
+    {{ if gt $count 0 }}
+    {{ $gid := or $group.id (printf "group-%d" (add $i 1)) }}
+    {{ $icon := or $group.tab_icon "briefcase" }}
+    {{ $label := or $group.label $gid }}
+    <section class="m-roll" id="{{ $gid }}" aria-labelledby="roll-{{ $gid }}">
+      <div class="m-tab">
+        <span class="m-tab-ico" aria-hidden="true">{{ partial "social-icon.html" $icon }}</span>
+        <b id="roll-{{ $gid }}">{{ $label }}</b>
+        <small>{{ $count }} {{ if eq $count 1 }}link{{ else }}links{{ end }}</small>
+        {{ with $group.note }}<span class="sr-only">{{ . }}</span>{{ end }}
+      </div>
+      <div class="m-strip">
+        {{ range $j, $item := $group.items }}
+        {{ if $item.url }}
+        {{ $isMail := hasPrefix $item.url "mailto:" }}
+        {{ $cls := "ms" }}
+        {{ if eq $gid "personal" }}{{ $cls = printf "%s ms-pill" $cls }}{{ end }}
+        {{ $tone := or $item.tone (add (mod $j 8) 1) }}
+        <a class="{{ $cls }}" data-tone="{{ $tone }}" href="{{ $item.url }}"{{ if not $isMail }} target="_blank" rel="noopener noreferrer"{{ end }}>
+          <span class="ms-ico" aria-hidden="true">{{ partial "social-icon.html" (or $item.icon "mail") }}</span>
+          <span class="ms-txt"><b>{{ or $item.title $item.url }}</b>{{ with $item.sub }}<small title="{{ . }}">{{ . }}</small>{{ end }}</span>
+          {{ if not $isMail }}<span class="ms-go" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>{{ end }}
+          {{ with $item.note }}<span class="sr-only"> — {{ . }}</span>{{ end }}
+        </a>
+        {{ end }}
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+    {{ end }}
   </div>
   {{ else }}
   <p class="social-empty">No links here yet — say hello at <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
