@@ -132,11 +132,16 @@
           </div>
         </div>
         <div class="hunk-body">
-          <p class="hunk-note">{{ $p.note }}</p>
+          <details class="hunk-more" open>
+            <summary class="hunk-more-toggle"><span>Notes &amp; stack</span></summary>
+            <div class="hunk-more-body">
+              <p class="hunk-note">{{ $p.note }}</p>
+              <ul class="hunk-stack" aria-label="Stack">
+                {{ range $p.stack }}<li>{{ . }}</li>{{ end }}
+              </ul>
+            </div>
+          </details>
           <div class="hunk-foot">
-            <ul class="hunk-stack" aria-label="Stack">
-              {{ range $p.stack }}<li>{{ . }}</li>{{ end }}
-            </ul>
             <div class="hunk-links">
               {{ with $p.live }}<a class="pr-link pr-link-dark" href="{{ . }}" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>{{ end }}
               {{ with $p.url }}<a class="pr-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>{{ end }}
@@ -211,7 +216,7 @@
 </div>
 
 {{ else }}
-<article class="wrap page article">
+<article class="wrap page article{{ if eq .File.BaseFileName "about" }} page-about{{ end }}">
   <header class="page-head">
     {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
     <h1>{{ .Title }}</h1>

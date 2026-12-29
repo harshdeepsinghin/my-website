@@ -47,4 +47,4 @@ I believe in **practicality and logic over emotion** when solving problems. Cons
 
 Feel free to connect or explore my projects and knowledge base. I’m always open to collaborations, learning opportunities, and new conversations.
 
-**Find me online:** [here](/socials)
+**Find me online:** [Email](mailto:contact@harshdeepsingh.in) · [GitHub](https://github.com/harshdeepsinghin) · [LinkedIn](https://www.linkedin.com/in/harshdeepsinghin/) · [All socials](/socials)

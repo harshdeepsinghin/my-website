@@ -21,6 +21,16 @@
     if ((saved === 'split' || saved === 'unified') && saved !== files.getAttribute('data-view')) setView(saved, false);
   } catch (e) {}
 
+  /* Notes & stack stay open on desktop; on phones they collapse behind a summary row. */
+  var moreEls = Array.prototype.slice.call(document.querySelectorAll('.hunk-more'));
+  var mobileMq = window.matchMedia('(max-width: 720px)');
+  function syncMore() {
+    moreEls.forEach(function (d) { d.open = !mobileMq.matches; });
+  }
+  syncMore();
+  if (mobileMq.addEventListener) mobileMq.addEventListener('change', syncMore);
+  else if (mobileMq.addListener) mobileMq.addListener(syncMore);
+
   /* Highlight the current file in the rail */
   var links = {};
   var list = document.querySelectorAll('[data-rail]');
