@@ -350,20 +350,24 @@ strong { color: var(--ink); font-weight: 600; }
 }
 .rot-track { display: block; transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.2, 1); }
 .rot-word { display: block; height: 1.32em; line-height: 1.32em; white-space: nowrap; }
-.rot-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.rot-tabs { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 16px; }
 .rot-tab {
-  padding: 5px 9px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-sm);
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
   background: transparent;
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-2);
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
-.rot-tab:hover { border-color: var(--accent); background: transparent; color: var(--accent-strong); }
-.rot-tab.is-active { border-color: var(--ink); background: var(--ink); color: var(--bg); font-weight: 500; }
+.rot-tab:hover { color: var(--ink); text-decoration-color: var(--line-2); }
+.rot-tab.is-active { color: var(--accent-strong); text-decoration-color: currentColor; font-weight: 500; }
 .hero-lede {
   max-width: 34em;
   margin-top: 22px;
@@ -2114,7 +2118,7 @@ strong { color: var(--ink); font-weight: 600; }
   .rot-tab:hover { border: 0; background: transparent; color: var(--ink); }
   .rot-tab.is-active {
     background: transparent;
-    color: var(--ink);
+    color: var(--accent-strong);
     font-weight: 600;
     box-shadow: inset 0 -2px 0 var(--accent-strong);
   }

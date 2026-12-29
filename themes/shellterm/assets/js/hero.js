@@ -4,14 +4,10 @@
   if (track) {
     var words = track.querySelectorAll('.rot-word');
     var tabs = Array.prototype.slice.call(document.querySelectorAll('.rot-tab'));
-    var headline = document.querySelector('.hero-title');
-    var tabGroup = document.querySelector('.rot-tabs');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var narrow = window.matchMedia ? window.matchMedia('(max-width: 720px)') : { matches: false };
-    var canHover = window.matchMedia ? window.matchMedia('(hover: hover)').matches : true;
-    var i = 0, timer = null, hovering = false, focused = false;
+    var i = 0, timer = null;
 
-    function delay() { return narrow.matches ? 2000 : 3200; }
+    function delay() { return 2000; }
     function set(idx, user) {
       i = ((idx % words.length) + words.length) % words.length;
       track.style.transform = 'translateY(-' + (i * 1.32) + 'em)';
@@ -25,24 +21,13 @@
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function restart() {
       stop();
-      if (reduce || hovering || focused) return;
+      if (reduce) return;
       timer = setInterval(function () { set(i + 1, false); }, delay());
     }
     tabs.forEach(function (tab) {
       tab.addEventListener('click', function () { set(Number(tab.dataset.i), true); });
     });
-    [headline, tabGroup].forEach(function (el) {
-      if (!el) return;
-      /* Touch screens auto-cycle; only a real hover pointer pauses the rotation. */
-      if (canHover) {
-        el.addEventListener('pointerenter', function () { hovering = true; stop(); });
-        el.addEventListener('pointerleave', function () { hovering = false; restart(); });
-      }
-      el.addEventListener('focusin', function () { focused = true; stop(); });
-      el.addEventListener('focusout', function () { focused = false; restart(); });
-    });
-    if (narrow.addEventListener) narrow.addEventListener('change', restart);
-    else if (narrow.addListener) narrow.addListener(restart);
+    /* It changes every 2 seconds everywhere; reduced-motion users get the tabs instead. */
     set(0, false);
     restart();
   }
