@@ -47,6 +47,8 @@
   if (!frame || !photo) return;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion) return; /* keep the static full-colour photo */
+  /* The dot-matrix is a mouse interaction; phones get the clean photograph. */
+  if (window.matchMedia && window.matchMedia('(max-width: 720px), (hover: none), (pointer: coarse)').matches) return;
 
   var ctx = canvas.getContext('2d');
   var N = 68;
