@@ -13,17 +13,23 @@
 
   {{ partial "footer.html" . }}
 
-  <script src="{{ "js/theme.js" | relURL }}?v=20261229b" defer></script>
-  <script src="{{ "js/nav.js" | relURL }}?v=20261229b" defer></script>
+  {{- $theme := resources.Get "js/theme.js" | fingerprint -}}
+  {{- $nav := resources.Get "js/nav.js" | fingerprint -}}
+  {{- $reveal := resources.Get "js/reveal.js" | fingerprint -}}
+  <script src="{{ $theme.RelPermalink }}" integrity="{{ $theme.Data.Integrity }}" defer></script>
+  <script src="{{ $nav.RelPermalink }}" integrity="{{ $nav.Data.Integrity }}" defer></script>
   {{ if .IsHome }}
-    <script src="{{ "js/hero.js" | relURL }}?v=20261229b" defer></script>
+    {{- $hero := resources.Get "js/hero.js" | fingerprint -}}
+    <script src="{{ $hero.RelPermalink }}" integrity="{{ $hero.Data.Integrity }}" defer></script>
   {{ end }}
   {{ if and .File (eq .File.BaseFileName "projects") }}
-    <script src="{{ "js/projects.js" | relURL }}?v=20261229b" defer></script>
+    {{- $projects := resources.Get "js/projects.js" | fingerprint -}}
+    <script src="{{ $projects.RelPermalink }}" integrity="{{ $projects.Data.Integrity }}" defer></script>
   {{ end }}
-  <script src="{{ "js/reveal.js" | relURL }}?v=20261229b" defer></script>
+  <script src="{{ $reveal.RelPermalink }}" integrity="{{ $reveal.Data.Integrity }}" defer></script>
   {{ if (findRE "<pre" .Content 1) }}
-    <script src="{{ "js/copy-code-button.js" | relURL }}?v=20261229b" defer></script>
+    {{- $copy := resources.Get "js/copy-code-button.js" | fingerprint -}}
+    <script src="{{ $copy.RelPermalink }}" integrity="{{ $copy.Data.Integrity }}" defer></script>
   {{ end }}
 </body>
 </html>
