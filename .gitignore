@@ -47,3 +47,6 @@ yarn-error.log*
 *.rej
 # Cloudflare Wrangler local state
 .wrangler/
+
+# Fingerprinted assets kept for stale-HTML compatibility
+.legacy-assets/
