@@ -18,10 +18,10 @@ First, I built my foundation with these resources:
 
 These videos helped me understand core concepts:
 - Crypto Basics Part 1  
-  {{< youtube 6_Cxj5WKpIw >}}
+  {{< youtube 6_Cxj5WKpIw "Crypto basics, part 1" >}}
   
 - Crypto Basics Part 2  
-  {{< youtube Xb4_VT4y9kQ >}}
+  {{< youtube Xb4_VT4y9kQ "Crypto basics, part 2" >}}
 
 - For Cryptography Mathematics (including Modular Arithmetic, Prime Numbers, GCD, Euler's Totient Functions or Theorems, Fermat's Theorems, Groups, Fields and etc.) Just go and <a href="https://www.youtube.com/playlist?list=PLBlnK6fEyqRjjeHdm0cwu6E-nhhEluuVA" target="_blank">Watch Cryptography Mathematics Playlist →</a>
 
@@ -41,45 +41,20 @@ For better understaind:
 
 
 - Only video you may need:
-  {{< youtube r5_65lLtHkA >}}
+  {{< youtube r5_65lLtHkA "Fast modular exponentiation: the one video you need" >}}
 
 Now, extra videos for more clarity:
 - Fast Modular Exponentiation Part 1
-  {{< youtube 8r4-5k-o1QE >}}
+  {{< youtube 8r4-5k-o1QE "Fast modular exponentiation, part 1" >}}
 - Fast Modular Exponentiation Part 2
-  {{< youtube 1ozP3lEnCjU >}}
-<!-- 
-### Additional math resources:
-- Modular Arithmetic Part 1
-  {{< youtube M42uDLGRSpI >}}
-  
-- Modular Arithmetic Part 2
-  {{< youtube P7P03gg3msE >}}
-  
-- Modular Arithmetic Part 3 - Modular Exponentiation
-  {{< youtube _gYUlvcnjs0 >}}
-  
-- Discrete Logarithm Problem
-  {{< youtube za9azzh4v9A >}}
-  
-- Euler's Totient Function Part 1
-  {{< youtube DwQ7-k9LkJ4 >}}
-  
-- Euler's Totient Function Part 2
-  {{< youtube osge0_lZTaY >}}
-  
-- Euler's Theorem Explained  
-  {{< youtube DyOv20d4c70 >}}
-
-- Primitive Roots  
-  {{< youtube DKy98FWHwdg >}} -->
+  {{< youtube 1ozP3lEnCjU "Fast modular exponentiation, part 2" >}}
 
 
 ## 3.1 Public Key Cryptography
 
 Understanding public/private keys:
 - Public Key Cryptography Explained  
-  {{< youtube GSIDS_lvRv4 >}}
+  {{< youtube GSIDS_lvRv4 "Public-key cryptography explained" >}}
 
 ## Diffie-Hellman & RSA
 Just trust me, and watch the full playlist below:
@@ -94,20 +69,20 @@ To calculate any of `e` or `d` if any of them is given, let's say `e` is given b
 
 ## Symmetric Cryptography
 ### Fiestel Cipher
-{{< youtube FGhj3CGxl8I >}}
+{{< youtube FGhj3CGxl8I "Feistel cipher" >}}
 
 ### Modes of Operation
-{{< youtube Rk0NIQfEXBA >}}
+{{< youtube Rk0NIQfEXBA "Modes of operation" >}}
 
 ### DES
 
 <details>
 <summary>Click to expand DES videos</summary>
 
-{{< youtube 8B1rN1rnTiU >}}
-{{< youtube sL0gD1N-kfM >}}
-{{< youtube 6Sycf0wI_q8 >}}
-{{< youtube khFqzQVuYRQ >}}
+{{< youtube 8B1rN1rnTiU "DES, part 1" >}}
+{{< youtube sL0gD1N-kfM "DES, part 2" >}}
+{{< youtube 6Sycf0wI_q8 "DES, part 3" >}}
+{{< youtube khFqzQVuYRQ "DES, part 4" >}}
 
 </details>
 
@@ -116,27 +91,27 @@ To calculate any of `e` or `d` if any of them is given, let's say `e` is given b
 <details>
 <summary>Click to expand Galois Field videos</summary>
 
-{{< youtube 7LUSNIQWyqo >}}
-{{< youtube -WGc4VapKj0 >}}
-{{< youtube -R5TK6fg03Q >}}
-{{< youtube TYSRVMGlCDI >}}
-{{< youtube wzP5TBNLiCs >}}
-{{< youtube 97pV8noO3mI >}}
+{{< youtube 7LUSNIQWyqo "Galois field, part 1" >}}
+{{< youtube -WGc4VapKj0 "Galois field, part 2" >}}
+{{< youtube -R5TK6fg03Q "Galois field, part 3" >}}
+{{< youtube TYSRVMGlCDI "Galois field, part 4" >}}
+{{< youtube wzP5TBNLiCs "Galois field, part 5" >}}
+{{< youtube 97pV8noO3mI "Galois field, part 6" >}}
 
 </details>
 
 ### AES
 
 the following video is must watch:
-{{< youtube C4ATDMIz5wc >}}
+{{< youtube C4ATDMIz5wc "AES: start here" >}}
 
 <details>
 <summary>Click to expand AES Full Working videos</summary>
 then full working in details:
-{{< youtube o-MZgVJP-rI >}}
-{{< youtube FRWkzxI1Fcw >}}
-{{< youtube 4Kfasc_wN-U >}}
-{{< youtube dkmR5k_UJ-0 >}}
+{{< youtube o-MZgVJP-rI "AES in detail, part 1" >}}
+{{< youtube FRWkzxI1Fcw "AES in detail, part 2" >}}
+{{< youtube 4Kfasc_wN-U "AES in detail, part 3" >}}
+{{< youtube dkmR5k_UJ-0 "AES in detail, part 4" >}}
 </details>
 
 ---

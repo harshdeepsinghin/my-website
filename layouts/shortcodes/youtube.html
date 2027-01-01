@@ -1,0 +1,24 @@
+{{- /*
+  layouts/shortcodes/youtube.html  (overrides Hugo's built-in youtube shortcode)
+  Usage: {{< youtube Ud7Npgi6x8E >}}   or   {{< youtube id="Ud7Npgi6x8E" title="Learn Docker" >}}
+  Renders NO request to Google. The iframe is created by yt-lite.js after a click.
+  NOT TESTED in Hugo. The HTML it produces (see test.html) is tested in Chromium.
+*/ -}}
+{{- $id := .Get "id" | default (.Get 0) -}}
+{{- $title := .Get "title" | default (.Get 1) | default "YouTube video" -}}
+{{- if not (findRE `^[A-Za-z0-9_-]{11}$` $id) -}}{{- errorf "youtube shortcode: bad video id %q in %s" $id .Page.File.Path -}}{{- end -}}
+{{- if not (.Page.Store.Get "yt-lite") -}}
+  {{- .Page.Store.Set "yt-lite" true -}}
+  {{- $css := resources.Get "css/yt-lite.css" | minify | fingerprint -}}
+  {{- $js := resources.Get "js/yt-lite.js" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end -}}
+<div class="yt-lite" data-yt-id="{{ $id }}" data-yt-title="{{ $title }}">
+  <div class="yt-lite__card">
+    <p class="yt-lite__title">{{ $title }}</p>
+    <p class="yt-lite__note">Nothing is loaded from YouTube until you press play. Then your IP address and browser details go to Google.</p>
+    <button type="button" class="yt-lite__play" hidden>Play video</button>
+    <a class="yt-lite__open" href="https://www.youtube.com/watch?v={{ $id }}" target="_blank" rel="noopener noreferrer">Watch on YouTube<span class="sr-only"> (opens a new tab): {{ $title }}</span></a>
+  </div>
+</div>

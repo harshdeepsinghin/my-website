@@ -144,14 +144,18 @@
     el.style.setProperty('-webkit-mask-image', value);
     el.style.setProperty('mask-image', value);
   }
-  var vtStyleEl = null;
+  /* The mask rule lives in a constructed stylesheet. A <style> element created from
+     script is blocked by a strict style-src, a constructed sheet is not. */
+  var vtSheet = null;
   var vtRule = null;
   function setVTMask(value) {
-    if (!vtStyleEl) {
-      vtStyleEl = document.createElement('style');
-      vtStyleEl.setAttribute('data-px-vt', '');
-      (document.head || document.documentElement).appendChild(vtStyleEl);
-      try { vtStyleEl.sheet.insertRule('::view-transition-new(root) { -webkit-mask-image: none; mask-image: none; }', 0); vtRule = vtStyleEl.sheet.cssRules[0]; } catch (e) { vtRule = null; }
+    if (!vtSheet) {
+      try {
+        vtSheet = new CSSStyleSheet();
+        vtSheet.insertRule('::view-transition-new(root) { -webkit-mask-image: none; mask-image: none; }', 0);
+        vtRule = vtSheet.cssRules[0];
+        document.adoptedStyleSheets = document.adoptedStyleSheets.concat(vtSheet);
+      } catch (e) { vtRule = null; }
     }
     if (vtRule) {
       vtRule.style.setProperty('-webkit-mask-image', value);
@@ -278,6 +282,11 @@
           }
         }
       } catch (e) {}
+
+      /* A cloned iframe starts loading again (30 YouTube players on one post). The embed
+         wrappers keep their size, so dropping the iframes does not move anything. */
+      var frames = page.querySelectorAll('iframe');
+      for (var fr = 0; fr < frames.length; fr++) frames[fr].remove();
 
       var focusables = page.querySelectorAll('a, button, input, select, textarea, [tabindex]');
       for (var f = 0; f < focusables.length; f++) focusables[f].setAttribute('tabindex', '-1');

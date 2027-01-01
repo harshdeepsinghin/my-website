@@ -15,12 +15,8 @@ Thanks to [typeCraft](https://typecraft.dev/).
 
 ### Part 1: Learn Docker
 
-<div class="video-wrapper">
-<iframe src="https://www.youtube.com/embed/Ud7Npgi6x8E" title="Learn Docker" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
+{{< youtube Ud7Npgi6x8E "The intro to Docker I wish I had when I started" >}}
 
 ### Part 2: Learn Docker Compose
 
-<div class="video-wrapper">
-<iframe src="https://www.youtube.com/embed/HGKfE-cn9y4" title="Learn Docker Compose" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
+{{< youtube HGKfE-cn9y4 "Master Docker Compose the way I wish I did" >}}
