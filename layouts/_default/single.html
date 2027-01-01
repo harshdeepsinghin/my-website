@@ -144,8 +144,8 @@
           </details>
           <div class="hunk-foot">
             <div class="hunk-links">
-              {{ with $p.live }}<a class="pr-link pr-link-dark" href="{{ . }}" target="_blank" rel="noopener noreferrer">Live site <span aria-hidden="true">↗</span></a>{{ end }}
-              {{ with $p.url }}<a class="pr-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>{{ end }}
+              {{ with $p.live }}<a class="pr-link pr-link-dark" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="Live site: {{ $p.name }} (opens in a new tab)">Live site <span aria-hidden="true">↗</span></a>{{ end }}
+              {{ with $p.url }}<a class="pr-link" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub: {{ $p.name }} (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a>{{ end }}
             </div>
           </div>
         </div>
@@ -156,7 +156,7 @@
         <span class="pr-end-sign" aria-hidden="true">+</span>
         <div>
           <p class="pr-end-kicker">End of diff</p>
-          <p class="pr-end-text">The rest of the shelf: forks, experiments and smaller tools, lives on <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>.</p>
+          <p class="pr-end-text">Smaller tools and experiments are on <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer" aria-label="My GitHub profile (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a>.</p>
         </div>
       </footer>
     </div>
