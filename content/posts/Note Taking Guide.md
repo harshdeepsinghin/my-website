@@ -3,8 +3,8 @@ date: 2024-09-30T17:07:00
 lastmod: 2025-05-31 13:46:42
 tags: ["Notes", "Productivity"]
 categories: ["Tips", "Productivity"]
-title: "Note Taking Guide"
-description: "Three concepts for note taking."
+title: "Note Taking Guide: three ways to start"
+description: "Freelining, freetalking and freewriting: three ways to get a thought out of your head quickly. My notes on a video by Nick Milo."
 toc: false
 sections:
   - id: freelining

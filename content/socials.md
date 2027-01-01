@@ -1,7 +1,7 @@
 ---
 title: "Socials"
 eyebrow: "Elsewhere"
-description: "Where to find Harshdeep Singh online, professional and personal."
+description: "Email is the best way to reach me. LinkedIn and GitHub for work; Telegram, Instagram and Spotify for the rest."
 aliases:
   - /social
   - /link
@@ -61,4 +61,5 @@ groups:
         note: "Music I make as tatv."
         url: "https://open.spotify.com/artist/0JMna4VWG7Pc7XN9XG79n6"
         icon: "spotify"
+seoTitle: "Socials and contact"
 ---

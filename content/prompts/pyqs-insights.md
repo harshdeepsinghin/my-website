@@ -2,9 +2,10 @@
 sitemap:
   disable: true
 title: "PYQs Insights"
-description: "Analyze Previous Year Questions to identify important topics and trends"
+description: "A prompt that looks through previous year questions and shows which topics come up most. Paste in the papers, then copy it."
 category: "Study"
 ai: ["chatgpt", "perplexity", "phind"]
+seoTitle: "Prompt: learn from past papers"
 ---
 
 I will provide you with (at the end):

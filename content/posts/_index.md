@@ -1,6 +1,6 @@
 ---
 title: "Posts"
-description: "Write-ups on Docker, cryptography, dark-web research, note-taking and AI prompts."
+description: "Notes on cryptography, Docker and note-taking, and a reading summary on darknet drug markets. Written while learning, with sources."
 outputs: ["HTML", "JSON"]
 aliases:
   - /post

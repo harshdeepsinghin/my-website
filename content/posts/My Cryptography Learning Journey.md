@@ -1,6 +1,6 @@
 ---
-title: "My Cryptography Learning Journey"
-description: "The resources, videos and concepts I used to learn cryptography, from the fundamentals to public-key cryptography."
+title: "Learning cryptography: videos and maths"
+description: "The videos and short maths notes I used to learn modular arithmetic, RSA, Diffie-Hellman, Feistel ciphers, DES and AES, in the order I took them."
 date: 2023-12-20T00:00:00
 lastmod: 2025-12-09 12:19:08
 tags: ["cryptography", "RSA", "Diffie-Hellman", "security"]

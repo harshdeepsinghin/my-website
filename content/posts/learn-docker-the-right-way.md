@@ -1,8 +1,8 @@
 ---
 date: '2026-04-21T09:44:44+05:30'
 draft: false
-title: 'Learn Docker the Right Way'
-description: "Two practical videos that simplify Docker concepts and teach containers, images, Dockerfiles, and workflows the right way."
+title: "Learn Docker: two videos, in order"
+description: "Two videos by typeCraft that made Docker clear to me: first images and containers, then Docker Compose. Watch them in this order."
 tags: ["docker", "containers", "devops", "tutorial", "dockerfile", "videos"]
 categories: ["Guide"]
 toc: false

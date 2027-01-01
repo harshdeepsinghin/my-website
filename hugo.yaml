@@ -6,9 +6,12 @@ disableAliases: true
 
 params:
   name: "Harshdeep Singh"
-  role: "Coder, designer, and player of digital and musical signals"
   website: "https://harshdeepsingh.in"
-  description: "Harshdeep Singh · Privacy Engineer Intern at Razorpay and cybersecurity student at UPES Dehradun. Notes on Linux, networks and privacy, plus small tools."
+  description: "Privacy Engineer Intern at Razorpay and cybersecurity student at UPES Dehradun. Small tools that keep data on your machine, plus résumé and contact."
+  homeTitle: "Harshdeep Singh | Privacy Engineer Intern, Security Student"
+  ogImage: "/images/og-default.png"
+  ogImageAlt: "Harshdeep Singh. Privacy Engineer Intern. Cybersecurity student."
+  portrait: "/images/profile-photo-3.jpeg"
   email: "contact@harshdeepsingh.in"
   github: "https://github.com/harshdeepsinghin"
   linkedin: "https://www.linkedin.com/in/harshdeepsinghin/"

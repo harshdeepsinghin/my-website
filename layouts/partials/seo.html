@@ -1,0 +1,190 @@
+{{- /*
+  layouts/partials/seo.html  (NOT TESTED IN HUGO: Hugo is not installed here.
+  The HTML and JSON-LD it should print were tested separately.)
+
+  Replaces: <title>, meta description, canonical, og:*, and adds robots, twitter:*,
+  icons, RSS link and JSON-LD. Keep the existing charset, viewport, fonts, CSS and
+  theme scripts in head.html. Call it as {{ partial "seo.html" . }} right after viewport.
+
+  Site params needed in hugo.yaml:
+    params:
+      name: "Harshdeep Singh"
+      homeTitle: "Harshdeep Singh | Privacy Engineer Intern, Security Student"
+      description: "Privacy Engineer Intern at Razorpay and cybersecurity student at UPES Dehradun. Small tools that keep data on your machine, plus résumé and contact."
+      ogImage: "/images/og-default.png"
+      ogImageAlt: "Harshdeep Singh. Privacy Engineer Intern. Cybersecurity student."
+      portrait: "/images/profile-photo-3.jpeg"
+      github: "https://github.com/harshdeepsinghin"
+      linkedin: "https://www.linkedin.com/in/harshdeepsinghin/"
+      email: "contact@harshdeepsingh.in"
+  Front matter that hides a page:  noindex: true   (also cascade it from prompts/_index.md)
+*/ -}}
+{{- $site := .Site -}}
+{{- $siteName := $site.Params.name -}}
+
+{{- /* ---------- title ---------- */ -}}
+{{- $title := "" -}}
+{{- if .IsHome -}}
+  {{- $title = $site.Params.homeTitle -}}
+{{- else if eq .Kind "term" -}}
+  {{- $title = printf "%s: %s | %s" (.Data.Singular | title) .Title $siteName -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $title = printf "All %s | %s" .Title $siteName -}}
+{{- else if eq .Kind "404" -}}
+  {{- $title = printf "404: Page not found | %s" $siteName -}}
+{{- else -}}
+  {{- $title = printf "%s | %s" (.Params.seoTitle | default .Title) $siteName -}}
+{{- end -}}
+
+{{- /* ---------- description ---------- */ -}}
+{{- $desc := $site.Params.description -}}
+{{- if eq .Kind "term" -}}
+  {{- $n := len .Pages -}}
+  {{- $verb := cond (eq .Data.Singular "tag") "tagged" "filed under" -}}
+  {{- $desc = printf "%d post%s %s %s." $n (cond (eq $n 1) "" "s") $verb .Title -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $desc = printf "Every %s on this site, with the posts under each." .Data.Singular -}}
+{{- else if eq .Kind "404" -}}
+  {{- $desc = "That page is not here. It may have moved, or the link was wrong." -}}
+{{- else if .Description -}}
+  {{- $desc = .Description -}}
+{{- else if and (not .IsHome) .Summary -}}
+  {{- $desc = .Summary | plainify | truncate 155 -}}
+{{- end -}}
+{{- $desc = $desc | plainify | htmlUnescape -}}
+
+{{- /* ---------- robots: hide thin or utility pages. Dev is hidden by _headers, not here ---------- */ -}}
+{{- $noindex := or
+      .Params.noindex
+      (in (slice "term" "taxonomy" "404") .Kind) -}}
+
+{{- /* ---------- image ---------- */ -}}
+{{- $img := .Params.image | default $site.Params.ogImage -}}
+{{- $imgURL := $img | absURL -}}
+
+{{- /* ---------- people and dates ---------- */ -}}
+{{- $personID := printf "%s#person" ("/" | absURL) -}}
+{{- $aboutURL := "/about/" | absURL -}}
+{{- $isPost := and .IsPage (eq .Section "posts") -}}
+
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="robots" content="{{ if $noindex }}noindex,follow{{ else }}index,follow,max-image-preview:large{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- with $site.Home.OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" title="{{ $siteName }}" href="{{ .Permalink }}">
+{{- end }}
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:site_name" content="{{ $siteName }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ if $isPost }}article{{ else if eq .RelPermalink "/about/" }}profile{{ else }}website{{ end }}">
+<meta property="og:image" content="{{ $imgURL }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $site.Params.ogImageAlt }}">
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- if gt .Lastmod.Unix .Date.Unix }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+<meta property="article:author" content="{{ $aboutURL }}">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- else if eq .RelPermalink "/about/" }}
+<meta property="profile:first_name" content="Harshdeep">
+<meta property="profile:last_name" content="Singh">
+{{- end }}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $imgURL }}">
+<meta name="twitter:image:alt" content="{{ $site.Params.ogImageAlt }}">
+
+{{- /* ---------- JSON-LD ---------- */ -}}
+{{- $person := dict
+      "@type" "Person"
+      "@id" $personID
+      "name" $siteName
+      "url" ("/" | absURL)
+      "image" ($site.Params.portrait | absURL)
+      "email" (printf "mailto:%s" $site.Params.email)
+      "jobTitle" "Privacy Engineer Intern"
+      "description" "Privacy Engineer Intern at Razorpay and cybersecurity student at UPES Dehradun."
+      "worksFor" (dict "@type" "Organization" "name" "Razorpay" "url" "https://razorpay.com/")
+      "affiliation" (dict "@type" "CollegeOrUniversity" "name" "UPES" "address" (dict "@type" "PostalAddress" "addressLocality" "Dehradun" "addressCountry" "IN"))
+      "knowsAbout" (slice "Privacy engineering" "Cybersecurity" "Linux" "Cryptography" "Docker")
+      "sameAs" (slice $site.Params.github $site.Params.linkedin)
+-}}
+
+{{- $graph := slice -}}
+
+{{- if .IsHome -}}
+  {{- $graph = $graph | append (dict
+        "@type" "WebSite"
+        "@id" (printf "%s#website" ("/" | absURL))
+        "url" ("/" | absURL)
+        "name" $siteName
+        "inLanguage" "en"
+        "publisher" (dict "@id" $personID)) -}}
+  {{- $graph = $graph | append $person -}}
+{{- end -}}
+
+{{- if eq .RelPermalink "/about/" -}}
+  {{- $graph = $graph | append (dict
+        "@type" "ProfilePage"
+        "@id" (printf "%s#profilepage" .Permalink)
+        "url" .Permalink
+        "name" $title
+        "inLanguage" "en"
+        "isPartOf" (dict "@id" (printf "%s#website" ("/" | absURL)))
+        "mainEntity" (dict "@id" $personID)) -}}
+  {{- $graph = $graph | append $person -}}
+{{- end -}}
+
+{{- if $isPost -}}
+  {{- $post := dict
+        "@type" "BlogPosting"
+        "@id" (printf "%s#post" .Permalink)
+        "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+        "url" .Permalink
+        "headline" .Title
+        "description" $desc
+        "inLanguage" "en"
+        "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+        "image" $imgURL
+        "author" (dict "@type" "Person" "name" $siteName "url" $aboutURL "@id" $personID) -}}
+  {{- if gt .Lastmod.Unix .Date.Unix -}}
+    {{- $post = merge $post (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- with .Params.tags -}}
+    {{- $post = merge $post (dict "keywords" (delimit . ", ")) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $post -}}
+{{- end -}}
+
+{{- /* BreadcrumbList on every indexable page except home */ -}}
+{{- if and (not .IsHome) (not .Params.noindex) (not (in (slice "term" "taxonomy" "404") .Kind)) -}}
+  {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" ("/" | absURL)) -}}
+  {{- $pos := 1 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if not .IsHome -}}
+      {{- $pos = add $pos 1 -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $pos = add $pos 1 -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .Title) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- end -}}
+
+{{- if gt (len $graph) 0 -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify (dict "indent" "  ") | safeJS }}</script>
+{{- end -}}

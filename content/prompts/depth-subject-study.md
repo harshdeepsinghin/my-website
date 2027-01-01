@@ -2,9 +2,10 @@
 sitemap:
   disable: true
 title: "Depth Subject Study"
-description: "Deep dive into each syllabus topic with detailed explanations and critical thinking"
+description: "A prompt that goes through each topic of a syllabus with full explanations. Fill in your subject and syllabus, then copy it."
 category: "Study"
 ai: ["chatgpt", "perplexity", "phind"]
+seoTitle: "Prompt: study a subject in depth"
 ---
 
 Act as a {{subject}} expert and guide me through the following syllabus, one item at a time. Each item, whether a main topic or a subtopic, should be treated as an **individual, deeply detailed thread**.

@@ -1,4 +1,4 @@
 ---
 title: "Home"
-description: "Harshdeep Singh's personal website, developer, designer, and terminal enthusiast."
+description: "Privacy Engineer Intern at Razorpay and cybersecurity student at UPES Dehradun. Small tools that keep data on your machine, plus résumé and contact."
 ---

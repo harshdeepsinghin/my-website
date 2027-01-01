@@ -2,9 +2,10 @@
 sitemap:
   disable: true
 title: "Syllabus to Tasks"
-description: "Break down any syllabus into actionable Markdown task lists"
+description: "A prompt that breaks a syllabus into Markdown task lists that you can paste into your notes."
 category: "Study"
 ai: ["chatgpt", "perplexity", "phind"]
+seoTitle: "Prompt: turn a syllabus into tasks"
 ---
 
 I will provide you with a syllabus. Your task is to break it down into a set of Markdown tasks, structured as follows:

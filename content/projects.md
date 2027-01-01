@@ -67,4 +67,5 @@ projects:
     before: "Every fresh install starts with the same scavenger hunt: package lists, shell configs, editor settings, window rules."
     after: "One repo that sets up macOS, CachyOS and Arch: fish, vim/Neovim, Ghostty, AeroSpace, Raycast and Hyprland/Wayland, plus scripts that install the packages."
     note: "macOS/scripts/setup.sh installs packages and links configs; CachyOS/00-pkgs-install.sh and 01-dotfiles-setup.sh rebuild the Arch side. The CrDroid_vayu scripts are kept as an archive."
+seoTitle: "Projects: security and privacy tools"
 ---

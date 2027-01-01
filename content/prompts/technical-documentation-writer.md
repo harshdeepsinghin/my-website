@@ -2,9 +2,10 @@
 sitemap:
   disable: true
 title: "Technical Documentation Writer"
-description: "Get help writing professional documentation for your projects"
+description: "A prompt that helps you write clear documentation for a project from your code and README files."
 category: "Development"
 ai: ["chatgpt", "perplexity", "phind"]
+seoTitle: "Prompt: write documentation"
 ---
 
 Act as a professional technical documentation writer and help me in writing documentation for my project.
