@@ -7,12 +7,8 @@ tags: ["cryptography", "RSA", "Diffie-Hellman", "security"]
 categories: ["Guide"]
 draft: false
 ---
-This post documents my personal journey of learning cryptography. I’ve curated and organized the exact resources, videos, and concepts I used, starting from foundational math to public key cryptography. If you're someone starting out or struggling with the core ideas, this learning path might give you the clarity and structure you need.
+I'm a cybersecurity student, and this is the order in which I learned cryptography: number theory first, then RSA and Diffie-Hellman, then Feistel ciphers, DES and AES. Each part has the videos I used and a short note on the maths. The numbers are small on purpose. Real systems use tested libraries and padding, never RSA written by hand.
 
-## 1. Cryptography Fundamentals
-
-First, I built my foundation with these resources:
-- <a href="https://chatgpt.com/share/693511cd-02f0-8003-94e3-0db86013118f" target="_blank">ChatGPT Thread for Introduction to Cryptography →</a> Read this to kickstart.
 
 ## 2. Cryptography Basics
 
@@ -23,24 +19,26 @@ These videos helped me understand core concepts:
 - Crypto Basics Part 2  
   {{< youtube Xb4_VT4y9kQ "Crypto basics, part 2" >}}
 
-- For Cryptography Mathematics (including Modular Arithmetic, Prime Numbers, GCD, Euler's Totient Functions or Theorems, Fermat's Theorems, Groups, Fields and etc.) Just go and <a href="https://www.youtube.com/playlist?list=PLBlnK6fEyqRjjeHdm0cwu6E-nhhEluuVA" target="_blank">Watch Cryptography Mathematics Playlist →</a>
+- For the maths (modular arithmetic, prime numbers, GCD, Euler's totient function and theorem, Fermat's little theorem, groups and fields), start with this <a href="https://www.youtube.com/playlist?list=PLBlnK6fEyqRjjeHdm0cwu6E-nhhEluuVA" target="_blank" rel="noopener">playlist on the maths of cryptography →</a>
 
-## 3.0 RSA Prerequisites (Math Fundamentals)
+## 3. Maths for RSA
 
 ### Modular Exponentiation
 When an exponent is very large, you **cannot calculate (a^b) directly**, so you apply modular arithmetic shortcuts. The method you choose depends on the type of modulus and numbers involved.
 
-1. If nothing special → use **Fast Modular Exponentiation**.
-2. If modulus is prime → **use Fermat’s Little Theorem** to reduce exponent.
-3. If modulus non-prime but gcd(a, m) = 1 → **use Euler’s Totient** to reduce exponent.
-4. If modulus is composite and factorable → **use CRT** to break and recombine.
-5. If exponent is a power tower → **reduce exponent first**, then compute using fast mod exponentiation.
+The task is always the same: find a^b mod m.
 
-<a href="https://chatgpt.com/s/t_6928109ddde88191933088b85a49476c" target="_blank">ChatGPT Thread for Modular Exponentiation →</a>
-For better understaind: 
+1. **Always works: fast modular exponentiation** (square and multiply). You finish with it in every case below.
+2. **m is prime and does not divide a: Fermat's little theorem.** a^(m−1) = 1 (mod m), so you may replace b by b mod (m−1). Example: 2^100 mod 13. 100 mod 12 = 4, so the answer is 2^4 = 16 = 3 (mod 13).
+3. **gcd(a, m) = 1: Euler's theorem.** a^φ(m) = 1 (mod m), so you may replace b by b mod φ(m). Fermat's theorem is the special case in which m is prime. Example: 3^103 mod 10. φ(10) = 4 and 103 mod 4 = 3, so the answer is 3^3 = 27 = 7 (mod 10).
+4. **m splits into factors that share no divisor: the Chinese remainder theorem.** Work out the result for each factor, then combine. Example: 2^100 mod 15. It is 1 mod 3 and 1 mod 5, so it is 1 mod 15.
+5. **The exponent is itself a power: reduce the exponent first,** with rule 2 or 3. If gcd(a, m) is not 1, use a^b = a^((b mod φ(m)) + φ(m)) (mod m). It holds when b is at least log2(m).
+
+Check the condition before you use a rule. 7^12 mod 7 is 0, not 1, because 7 divides 7.
 
 
-- Only video you may need:
+
+- The one video you need:
   {{< youtube r5_65lLtHkA "Fast modular exponentiation: the one video you need" >}}
 
 Now, extra videos for more clarity:
@@ -50,31 +48,33 @@ Now, extra videos for more clarity:
   {{< youtube 1ozP3lEnCjU "Fast modular exponentiation, part 2" >}}
 
 
-## 3.1 Public Key Cryptography
+## 4. Public-key cryptography
 
 Understanding public/private keys:
 - Public Key Cryptography Explained  
   {{< youtube GSIDS_lvRv4 "Public-key cryptography explained" >}}
 
-## Diffie-Hellman & RSA
-Just trust me, and watch the full playlist below:
+### Diffie-Hellman and RSA
+This playlist covers both, with worked examples:
 <br>
 <a href="https://www.youtube.com/playlist?list=PLbg3ZX2pWlgLoapF5VvM_8h5OR-XW9pbr" target="_blank">Watch Complete RSA Playlist →</a>
 
 <p>
-To calculate any of `e` or `d` if any of them is given, let's say `e` is given but not `d` or vice versa, also we know φ(n) then <a href="https://chatgpt.com/share/6936cb49-c710-8003-9688-a6858a87869cr" target="_blank">ChatGPT Thread for e or d calculation →</a>
+In RSA, d is the inverse of e modulo φ(n): e·d = 1 (mod φ(n)). It exists only if gcd(e, φ(n)) = 1. The extended Euclidean algorithm finds it. Small example: φ(n) = 40 and e = 3 give d = 27, because 3 · 27 = 81 = 1 (mod 40).
 </p>
 
 ---
 
-## Symmetric Cryptography
-### Fiestel Cipher
+## 5. Symmetric cryptography
+### Feistel cipher
 {{< youtube FGhj3CGxl8I "Feistel cipher" >}}
 
 ### Modes of Operation
 {{< youtube Rk0NIQfEXBA "Modes of operation" >}}
 
 ### DES
+
+DES is broken: its key has only 56 bits and can be found by trying them all. Learn it for its structure, and use AES in real work.
 
 <details>
 <summary>Click to expand DES videos</summary>
@@ -102,12 +102,12 @@ To calculate any of `e` or `d` if any of them is given, let's say `e` is given b
 
 ### AES
 
-the following video is must watch:
+Start with this one:
 {{< youtube C4ATDMIz5wc "AES: start here" >}}
 
 <details>
 <summary>Click to expand AES Full Working videos</summary>
-then full working in details:
+The full working, step by step:
 {{< youtube o-MZgVJP-rI "AES in detail, part 1" >}}
 {{< youtube FRWkzxI1Fcw "AES in detail, part 2" >}}
 {{< youtube 4Kfasc_wN-U "AES in detail, part 3" >}}
@@ -116,4 +116,4 @@ then full working in details:
 
 ---
 
-This learning path helped me build a solid understanding of these complex cryptographic concepts. I hope it can help others too!
+That is the whole path. If a link is dead or a rule is wrong, tell me: contact@harshdeepsingh.in.
