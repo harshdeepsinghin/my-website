@@ -2914,3 +2914,17 @@ strong { color: var(--ink); font-weight: 600; }
   .post-body a { color: #000; text-decoration: underline; }
   .post-body pre { background: #f4f4f4; color: #000; border-color: #ccc; }
 }
+
+.print-id { display: none; }
+@media print {
+  @page { size: A4; margin: 11mm 14mm; }
+  .print-id { display: block; margin-bottom: 0.5rem; }
+  .print-id p { margin: 0; font-size: 9pt; }
+  .print-id .print-name { font-size: 18pt; font-weight: 700; }
+  .page-resume .page-head, .page-resume #beyond-work, .page-resume #beyond-work ~ * { display: none; }
+  .site-main, .page-resume { min-height: 0; margin: 0; padding: 0; }
+  .page-resume .resume-body p, .page-resume .resume-body li, .page-resume .resume-body li > ul li { margin: 0 0 0.1rem; font-size: 9.2pt; line-height: 1.32; break-inside: avoid; }
+  .page-resume .resume-body ul, .page-resume .resume-body li > ul { margin: 0; }
+  .page-resume .resume-body h2 { margin: 0.5rem 0 0.15rem; padding: 0; border: 0; font-size: 10.5pt; break-after: avoid; }
+  .page-resume .resume-body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+}
