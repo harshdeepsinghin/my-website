@@ -3,7 +3,7 @@ created-date: 2024-10-30 15:16
 tags:
 title: "Resume"
 eyebrow: "Record"
-description: "Cybersecurity and systems engineering undergraduate. B.Tech CSE (Cyber Security) at UPES Dehradun."
+description: "Privacy Engineer Intern at Razorpay, B.Tech in Computer Science Engineering (Cyber Security) at UPES Dehradun. Security and privacy projects with code."
 aliases:
   - /profile
   - /cv
@@ -35,7 +35,7 @@ Cybersecurity and Systems Engineering undergraduate with strong foundations in l
 ## Education {#education}
 
 - **B.Tech in Computer Science Engineering (Cyber Security)**, UPES Dehradun · Aug 2023 – Present
-  - CGPA: 8.44/10
+  - CGPA: 8.49/10
 - **12th, CBSE**, SMCS Vikasnagar · Apr 2022 – Mar 2023 · 74%
 - **10th, CBSE**, SMCS Vikasnagar · Apr 2020 – Mar 2021 · 74.4%
 
@@ -52,9 +52,9 @@ Cybersecurity and Systems Engineering undergraduate with strong foundations in l
 ## Internships {#internships}
 
 - **Razorpay**, *Privacy Engineer Intern* · Present
-- **Ant Tek, Dehradun**, *Technical Engineering Intern* · Jun 2025 – Jul 2025
-  - Automated internal workflow scripts using Bash, improving tooling reliability and reducing repetitive setup effort.
-  - Streamlined developer environments through modular provisioning enhancements and Git-based version control.
+- **IBM SkillsBuild**, *Security Engineering Intern* · Jun 2025 – Jul 2025
+  - Built ExtensionAudit, a browser-extension security auditing platform using FastAPI, Next.js, TypeScript and SQLAlchemy, with static analysis for risky JavaScript patterns, permission abuse, trackers and cryptojacking.
+  - Designed a weighted risk-scoring engine across permissions, code findings, privacy, reputation and maintenance, and implemented a Manifest V3 bridge for installed-extension enumeration and CORS-free CRX analysis.
 - **Ardas Samaj Kalyan (ASK), Dehradun**, *Social Intern* · Jun 2024 – Jul 2024
   - Conducted cyber safety awareness sessions for 200+ individuals, improving digital literacy and online hygiene.
   - Assisted entrepreneurs with digital presence setup and basic data tracking practices for community initiatives.

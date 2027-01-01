@@ -13,7 +13,7 @@ Hi! I'm **Harshdeep Singh**, a problem solver with a deep love for cybersecurity
 
 - A rational thinker and critical problem solver who enjoys tackling complex challenges with logic and creativity.
 - A lifelong learner, constantly exploring new tech, methodologies, and frameworks.
-- A Privacy Engineer Intern at Razorpay, studying cybersecurity and systems engineering at UPES Dehradun.
+- A Privacy Engineer Intern at Razorpay, studying B.Tech in Computer Science Engineering (Cyber Security) at UPES Dehradun.
 - An active Linux user and advocate, currently running Arch-based CachyOS with a history of exploring Debian and more.
 
 ## My Passions
