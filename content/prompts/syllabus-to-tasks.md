@@ -4,7 +4,7 @@ sitemap:
 title: "Syllabus to Tasks"
 description: "A prompt that breaks a syllabus into Markdown task lists that you can paste into your notes."
 category: "Study"
-ai: ["chatgpt", "perplexity", "phind"]
+ai: ["chatgpt", "perplexity"]
 seoTitle: "Prompt: turn a syllabus into tasks"
 ---
 

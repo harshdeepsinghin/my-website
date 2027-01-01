@@ -4,7 +4,7 @@ sitemap:
 title: "Text Concatenation"
 description: "A prompt that joins several texts into one file without changing a word."
 category: "Productivity"
-ai: ["chatgpt", "perplexity", "phind"]
+ai: ["chatgpt", "perplexity"]
 seoTitle: "Prompt: join several texts"
 ---
 

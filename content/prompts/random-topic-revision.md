@@ -4,7 +4,7 @@ sitemap:
 title: "Random Topic Revision"
 description: "A prompt that picks random topics from your syllabus and asks you about them, for spaced revision."
 category: "Study"
-ai: ["chatgpt", "perplexity", "phind"]
+ai: ["chatgpt", "perplexity"]
 seoTitle: "Prompt: revise random topics"
 ---
 

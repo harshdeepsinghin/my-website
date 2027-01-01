@@ -3,7 +3,7 @@
   <header class="page-head">
     <p class="eyebrow">{{ if eq .Section "posts" }}Index{{ else }}Archive{{ end }}</p>
     <h1>{{ .Title }}</h1>
-    {{ with .Content }}<p class="page-lede">{{ . | plainify }}</p>{{ end }}
+    {{ with .Content }}<div class="page-lede">{{ . }}</div>{{ end }}
   </header>
 
   <div class="toolbar">

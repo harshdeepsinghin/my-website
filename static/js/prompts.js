@@ -3,10 +3,8 @@
  */
 
 var AI_URLS = {
-  chatgpt: 'https://chat.openai.com/?q=',
-  perplexity: 'https://www.perplexity.ai/search?q=',
-  gemini: 'https://gemini.google.com/app?q=',
-  phind: 'https://www.phind.com/search?q='
+  chatgpt: 'https://chatgpt.com/?q=',
+  perplexity: 'https://www.perplexity.ai/search?q='
 };
 
 var PLACEHOLDER_REGEX = /\{\{(\w+)\}\}/g;
@@ -33,14 +31,8 @@ function formatLabel(name) {
   return name.replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
 }
 
-function escapeHtml(text) {
-  var div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
-
 function generateFormInputs(placeholders, formElement) {
-  formElement.innerHTML = '';
+  formElement.textContent = '';
 
   if (!placeholders.length) {
     var note = document.createElement('p');
@@ -86,8 +78,28 @@ function generateFormInputs(placeholders, formElement) {
   });
 }
 
-function highlightPlaceholders(template) {
-  return escapeHtml(template).replace(PLACEHOLDER_REGEX, '<span class="placeholder">{{$1}}</span>');
+/* Build the highlighted text with DOM nodes instead of innerHTML. One pass over the
+   template, so a value that contains "{{other}}" is never substituted again. */
+function renderHighlighted(target, template, values) {
+  target.textContent = '';
+  var last = 0;
+  var m;
+  var re = new RegExp(PLACEHOLDER_REGEX.source, 'g');
+  function text(t) { if (t) target.appendChild(document.createTextNode(t)); }
+  function span(cls, t) {
+    var s = document.createElement('span');
+    s.className = cls;
+    s.textContent = t;
+    target.appendChild(s);
+  }
+  while ((m = re.exec(template)) !== null) {
+    text(template.slice(last, m.index));
+    var v = values ? values[m[1]] : '';
+    if (v && v.trim() !== '') span('filled-value', v);
+    else span('placeholder', '{{' + m[1] + '}}');
+    last = m.index + m[0].length;
+  }
+  text(template.slice(last));
 }
 
 function getFormValues() {
@@ -100,27 +112,13 @@ function getFormValues() {
   return values;
 }
 
+/* Single pass with a replacer function. A string replacement would expand "$&", "$1"
+   and "$$" typed by the user, and a second pass would re-expand "{{other}}" inside a value. */
 function fillPrompt(template, values) {
-  var filled = template;
-  Object.keys(values).forEach(function (key) {
-    var regex = new RegExp('\\{\\{' + key + '\\}\\}', 'g');
-    filled = filled.replace(regex, values[key] || '{{' + key + '}}');
+  return template.replace(PLACEHOLDER_REGEX, function (whole, key) {
+    var v = values[key];
+    return v ? v : whole;
   });
-  return filled;
-}
-
-function fillPromptWithHighlight(template, values) {
-  var filled = escapeHtml(template);
-  Object.keys(values).forEach(function (key) {
-    var regex = new RegExp('\\{\\{' + key + '\\}\\}', 'g');
-    var value = values[key];
-    if (value && value.trim() !== '') {
-      filled = filled.replace(regex, '<span class="filled-value">' + escapeHtml(value) + '</span>');
-    } else {
-      filled = filled.replace(regex, '<span class="placeholder">{{' + key + '}}</span>');
-    }
-  });
-  return filled;
 }
 
 function getRawPrompt() {
@@ -131,7 +129,7 @@ function getRawPrompt() {
 function updatePreview() {
   var preview = document.getElementById('prompt-preview');
   if (!preview) return;
-  preview.innerHTML = fillPromptWithHighlight(getRawPrompt(), getFormValues());
+  renderHighlighted(preview, getRawPrompt(), getFormValues());
 }
 
 function allFieldsFilled() {
@@ -166,15 +164,44 @@ function executeWithAI(aiPlatform) {
   }
 
   if (hint) {
-    hint.textContent = 'Opens the tool in a new tab with your filled prompt.';
+    hint.textContent = 'Opens ChatGPT or Perplexity in a new tab. Your filled-in prompt is sent to them inside the link. Use Copy to keep it on this device.';
     hint.classList.remove('is-error');
   }
 
-  window.open(baseUrl + encodeURIComponent(getFinalPrompt()), '_blank', 'noopener');
+  var url = baseUrl + encodeURIComponent(getFinalPrompt());
+  /* Most of these sites drop or reject very long query strings. */
+  if (url.length > 6000) {
+    if (hint) {
+      hint.textContent = 'This prompt is too long to send by link. Use Copy prompt and paste it in.';
+      hint.classList.add('is-error');
+    }
+    return;
+  }
+  window.open(url, '_blank', 'noopener');
 }
 
 async function copyPrompt() {
   var button = document.getElementById('copy-prompt');
+  var inputs = document.querySelectorAll('#prompt-form .form-input');
+  var firstMissing = null;
+  inputs.forEach(function (input) {
+    var missing = !input.value.trim();
+    input.classList.toggle('is-missing', missing);
+    if (missing && !firstMissing) firstMissing = input;
+  });
+  var hint = document.getElementById('prompt-hint');
+  if (firstMissing) {
+    if (hint) {
+      hint.textContent = 'Fill in the highlighted fields first.';
+      hint.classList.add('is-error');
+    }
+    firstMissing.focus();
+    return;
+  }
+  if (hint) {
+    hint.textContent = 'Opens ChatGPT or Perplexity in a new tab. Your filled-in prompt is sent to them inside the link. Use Copy to keep it on this device.';
+    hint.classList.remove('is-error');
+  }
   try {
     await navigator.clipboard.writeText(getFinalPrompt());
     var original = button.textContent;
@@ -199,7 +226,7 @@ function initPromptPage() {
   if (formElement) generateFormInputs(placeholders, formElement);
 
   var templateElement = document.getElementById('prompt-template');
-  if (templateElement) templateElement.innerHTML = highlightPlaceholders(rawPrompt);
+  if (templateElement) renderHighlighted(templateElement, rawPrompt, null);
 
   document.querySelectorAll('.ai-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {

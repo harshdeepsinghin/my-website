@@ -4,7 +4,7 @@ sitemap:
 title: "Syllabus Skimming"
 description: "A prompt that gives a short overview of each topic in a syllabus before you study it in detail."
 category: "Study"
-ai: ["chatgpt", "perplexity", "phind"]
+ai: ["chatgpt", "perplexity"]
 seoTitle: "Prompt: skim a syllabus"
 ---
 

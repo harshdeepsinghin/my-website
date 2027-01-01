@@ -1,15 +1,13 @@
 ---
+title: "AI prompts"
+description: "Seven prompts I use for studying and documentation. Fill in the blanks, copy one, or open it in an AI tool."
+noindex: true
 sitemap:
   disable: true
 cascade:
+  noindex: true
   sitemap:
     disable: true
-  build:
-    list: never
-build:
-  list: never
-title: "AI Prompts"
-description: "Seven prompts I use for studying and documentation. Fill in the blanks, copy one, or open it in an AI tool."
 ---
 
-Browse the prompt library below and click any prompt to customize and run it with your favorite AI.
+Pick a prompt, fill in the blanks, then copy it or open it in an AI tool.

@@ -10,4 +10,4 @@ aliases:
   - /articles
 ---
 
-Here are my posts.
+Notes on things I had to learn: cryptography, Docker, note-taking, and one reading summary on darknet drug markets. Looking for my AI prompts? They are on [their own page](/prompts/).

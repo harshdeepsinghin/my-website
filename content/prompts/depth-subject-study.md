@@ -4,7 +4,7 @@ sitemap:
 title: "Depth Subject Study"
 description: "A prompt that goes through each topic of a syllabus with full explanations. Fill in your subject and syllabus, then copy it."
 category: "Study"
-ai: ["chatgpt", "perplexity", "phind"]
+ai: ["chatgpt", "perplexity"]
 seoTitle: "Prompt: study a subject in depth"
 ---
 

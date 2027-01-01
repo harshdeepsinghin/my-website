@@ -4,7 +4,7 @@ sitemap:
 title: "Technical Documentation Writer"
 description: "A prompt that helps you write clear documentation for a project from your code and README files."
 category: "Development"
-ai: ["chatgpt", "perplexity", "phind"]
+ai: ["chatgpt", "perplexity"]
 seoTitle: "Prompt: write documentation"
 ---
 

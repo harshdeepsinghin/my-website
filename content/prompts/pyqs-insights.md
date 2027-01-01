@@ -4,7 +4,7 @@ sitemap:
 title: "PYQs Insights"
 description: "A prompt that looks through previous year questions and shows which topics come up most. Paste in the papers, then copy it."
 category: "Study"
-ai: ["chatgpt", "perplexity", "phind"]
+ai: ["chatgpt", "perplexity"]
 seoTitle: "Prompt: learn from past papers"
 ---
 

@@ -14,7 +14,7 @@
           <span class="mono-label">Template</span>
           <span class="mono-label">Markdown</span>
         </div>
-        <div class="prompt-template" id="prompt-template"></div>
+        <div class="prompt-template" id="prompt-template">{{ .RawContent | strings.TrimPrefix "---\n" | replaceRE "(?s)^.*?---\n" "" }}</div>
       </section>
 
       <section class="panel">
@@ -39,7 +39,7 @@
           <button type="button" class="ai-btn" data-ai="{{ . }}">{{ partial "ai-label.html" . }} <span aria-hidden="true">↗</span></button>
           {{ end }}
         </div>
-        <p class="prompt-hint" id="prompt-hint">Opens the tool in a new tab with your filled prompt.</p>
+        <p class="prompt-hint" id="prompt-hint">Opens ChatGPT or Perplexity in a new tab. Your filled-in prompt is sent to them inside the link. Use Copy to keep it on this device.</p>
       </section>
     </aside>
   </div>
