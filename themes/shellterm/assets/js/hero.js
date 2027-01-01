@@ -1,48 +1,4 @@
 (function () {
-  /* ---------- rotating headline (B) ---------- */
-  var track = document.getElementById('rotTrack');
-  if (track) {
-    var words = Array.prototype.slice.call(track.querySelectorAll('.rot-word'));
-    var count = words.length;
-    if (count) {
-      var LINE = 1.32;
-      /* Top-to-bottom order reversed after the first word so every step moves
-         the track downward while cycling 1 -> 2 -> 3 -> 1. Two copies keep the
-         reset visually seamless. */
-      var order = [0];
-      for (var oi = count - 1; oi >= 1; oi--) order.push(oi);
-      var frag = document.createDocumentFragment();
-      for (var rep = 0; rep < 2; rep++) {
-        for (var j = 0; j < order.length; j++) {
-          frag.appendChild(words[order[j]].cloneNode(true));
-        }
-      }
-      track.innerHTML = '';
-      track.appendChild(frag);
-
-      var pos = 0;
-      function place(reset) {
-        if (reset) track.style.transition = 'none';
-        track.style.transform = 'translateY(' + (-(count - pos) * LINE) + 'em)';
-        if (reset) {
-          void track.offsetWidth;
-          track.style.transition = '';
-        }
-      }
-      function moveDown() {
-        if (pos === count) {
-          pos = 0;
-          place(true);
-        }
-        pos += 1;
-        track.style.transform = 'translateY(' + (-(count - pos) * LINE) + 'em)';
-      }
-      /* Changes every 1.5 seconds on every device, always downward. */
-      place(true);
-      setInterval(moveDown, 1500);
-    }
-  }
-
   /* ---------- dot-matrix portrait (C) ---------- */
   var canvas = document.getElementById('hero-portrait');
   if (!canvas || !canvas.getContext) return;
