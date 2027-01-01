@@ -14,7 +14,7 @@ if [ -d public/css ]; then cp -f public/css/styles.*.css "$LEGACY/css/" 2>/dev/n
 if [ -d public/js ]; then cp -f public/js/*.js "$LEGACY/js/" 2>/dev/null || true; fi
 
 # 2. Rebuild the site (cleanDestinationDir wipes public/).
-hugo --quiet
+hugo --quiet --cleanDestinationDir
 
 # 3. Put recent historical assets back alongside the new ones.
 cp -n "$LEGACY/css/"*.css public/css/ 2>/dev/null || true
