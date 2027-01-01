@@ -2,6 +2,7 @@ baseURL: "https://harshdeepsingh.in/"
 locale: "en-us"
 title: "Harshdeep Singh"
 theme: shellterm
+disableAliases: true
 
 params:
   name: "Harshdeep Singh"
