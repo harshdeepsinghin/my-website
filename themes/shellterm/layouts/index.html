@@ -2,12 +2,13 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="deva">नमस्ते,</span> I'm Harshdeep Singh</p>
+      <p class="eyebrow"><span class="deva" lang="hi">नमस्ते,</span> I'm Harshdeep Singh</p>
       <h1 class="hero-title">I work on <span class="hero-em">privacy engineering, Linux and <span class="nobr">low-bandwidth</span> systems.</span></h1>
-      <p class="hero-lede">Privacy Engineer Intern at Razorpay, and a cybersecurity student at UPES Dehradun. I work with Linux, networks and privacy, and build small tools for constrained systems.</p>
+      <p class="hero-lede">Privacy Engineer Intern at Razorpay, and a cybersecurity student at UPES Dehradun. I build small tools that keep your data on your own machine, and I look for ways to send less of it.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ "/posts/" | relURL }}">Read the posts <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="/resume/">Résumé</a>
+        <a class="btn btn-primary" href="{{ "/projects/" | relURL }}">See the projects <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="{{ "/resume/" | relURL }}">Résumé</a>
+        <a class="hero-mail" href="mailto:{{ .Site.Params.email }}">Email me</a>
       </div>
     </div>
 
@@ -19,9 +20,9 @@
           <img class="portrait-photo" src="{{ "images/profile-photo-3.jpeg" | relURL }}" data-matrix-src="{{ "images/profile-photo-3-matrix.webp" | relURL }}" alt="Harshdeep Singh looking up at a blue sky with clouds" width="640" height="640" decoding="async">
         </picture>
         <canvas class="portrait-canvas" id="hero-portrait" role="img" aria-label="Dot-matrix portrait of Harshdeep Singh looking up at the sky. Pointer or touch reveals the full-colour photo." hidden></canvas>
-        <span class="portrait-hint" aria-hidden="true"><span class="hint-hover">Hover to resolve</span><span class="hint-touch">Touch to resolve</span></span>
+        <span class="portrait-hint" aria-hidden="true"><span class="hint-hover">Hover to see the photo</span><span class="hint-touch">Touch to see the photo</span></span>
       </div>
-      <figcaption><span>Dehradun ↔ Bengaluru</span><span>Fig. 01</span></figcaption>
+      <figcaption><span>Dehradun ↔ Bengaluru</span></figcaption>
     </figure>
   </div>
 </section>
@@ -31,33 +32,24 @@
     <div class="feature-copy">
       <p class="eyebrow">Projects</p>
       <h2>Small tools that started as complaints.</h2>
-      <p>A macOS break app, a browser-extension risk auditor, a privacy-first finance suite, a local-first Instagram export reader, laid out as the diff between what annoyed me and what I built back.</p>
+      <p>A browser-extension risk auditor, a macOS break app and an Instagram export reader that works on your device. Each one is laid out as the diff between what annoyed me and what I built back.</p>
       <a class="btn btn-primary" href="{{ "/projects/" | relURL }}">See the projects <span aria-hidden="true">→</span></a>
     </div>
     <div class="feature-demo feature-picks">
       <div class="demo-bar"><span>~/projects</span><span>3 highlights</span></div>
       <nav class="pick-list" aria-label="Highlighted projects">
-        <a class="pick-row" href="{{ "/projects/" | relURL }}#file-extension-audit">
+        {{ range slice
+          (dict "slug" "extension-audit" "file" "extensionaudit.diff" "text" "Scores what a browser extension can read")
+          (dict "slug" "ekpause" "file" "ekpause.diff" "text" "macOS break reminder, no network calls")
+          (dict "slug" "backscroll" "file" "backscroll.diff" "text" "Reads your Instagram export on your device") }}
+        <a class="pick-row" href="{{ "/projects/" | relURL }}#file-{{ .slug }}">
           <span class="pick-main">
-            <span class="pick-file">extensionaudit.diff</span>
-            <span class="pick-desc">Browser-extension risk auditor</span>
+            <span class="pick-file">{{ .file }}</span>
+            <span class="pick-desc">{{ .text }}</span>
           </span>
           <span class="pick-go" aria-hidden="true">→</span>
         </a>
-        <a class="pick-row" href="{{ "/projects/" | relURL }}#file-moneyinfuture">
-          <span class="pick-main">
-            <span class="pick-file">moneyinfuture.diff</span>
-            <span class="pick-desc">Privacy-first finance suite</span>
-          </span>
-          <span class="pick-go" aria-hidden="true">→</span>
-        </a>
-        <a class="pick-row" href="{{ "/projects/" | relURL }}#file-dotfiles">
-          <span class="pick-main">
-            <span class="pick-file">dotfiles/</span>
-            <span class="pick-desc">macOS + CachyOS setup</span>
-          </span>
-          <span class="pick-go" aria-hidden="true">→</span>
-        </a>
+        {{ end }}
       </nav>
       <div class="demo-foot">
         <span class="chip">Swift</span>
