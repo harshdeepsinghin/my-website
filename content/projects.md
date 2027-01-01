@@ -15,7 +15,7 @@ projects:
     url: "https://github.com/harshdeepsinghin/ekpause"
     before: "Twenty minutes go by and your eyes are still glued to the screen."
     after: "A native macOS menu-bar app for the 20-20-20 rule: every 20 minutes, look 20 feet away for 20 seconds, and it holds the break during calls, recordings, presentations and full-screen video."
-    note: "No third-party dependencies and no network calls; settings and stats stay on the machine. Universal build for Apple Silicon and Intel, with checksum-verified releases."
+    note: "No third-party dependencies and no network calls. Settings and stats stay on the machine. Runs on Apple Silicon and Intel. Each release has a SHA-256 file. The builds are ad-hoc signed and not notarized; the README says why."
 
   - slug: "extension-audit"
     name: "ExtensionAudit"
@@ -35,7 +35,7 @@ projects:
     stack: ["Astro", "JavaScript", "Cloudflare Workers", "D1", "KaTeX"]
     live: "https://moneyinfuture.com"
     before: "Most finance calculators bury the answer under ad trackers, and too many divide the annual rate by 12 when compounding monthly."
-    after: "A static-first suite of 25 finance calculators: mutual funds, SWP, retirement, FIRE, goals, portfolio, loans and taxes, where inputs and CSV/JSON exports stay in the browser."
+    after: "25 finance calculators for mutual funds, SWP, retirement, FIRE, goals, portfolio and loans, with a tax setting in the SIP and lump sum ones. What you type, and the CSV and JSON exports, stay in the browser."
     note: "Compounds with the CAGR-equivalent monthly rate (1 + annualRate)^(1/12) − 1. Multi-currency (USD, GBP, EUR, INR), self-hosted KaTeX, no ad trackers, and optional feedback behind Cloudflare Turnstile and D1. Live at moneyinfuture.com."
 
   - slug: "backscroll"
@@ -58,7 +58,7 @@ projects:
     url: "https://github.com/harshdeepsinghin/QueryJump"
     before: "Selecting a phrase and reaching for another tab just to search it is four extra moves too many."
     after: "Select text, press Alt + S, and search opens instantly, in the foreground or a background tab, with Google, DuckDuckGo or a custom URL."
-    note: "Under 25 KB in total, with no dependencies and no build step. Keyboard-first with zero tracking, analytics or data collection."
+    note: "About 22 KB zipped, no dependencies, no build step. No tracking, no analytics, no data collection."
 
   - slug: "sentriage"
     name: "SenTriage"
@@ -77,7 +77,7 @@ projects:
     stack: ["Bash", "Fish", "Hyprland", "Neovim", "macOS", "CachyOS"]
     url: "https://github.com/harshdeepsinghin/dotfiles"
     before: "Every fresh install starts with the same scavenger hunt: package lists, shell configs, editor settings, window rules."
-    after: "One repo that sets up macOS, CachyOS and Arch: fish, iTerm, vim/Neovim, Zed, Ghostty, Hyprland/Wayland, plus bootstrap scripts for packages and dotfiles."
+    after: "One repo that sets up macOS, CachyOS and Arch: fish, vim/Neovim, Ghostty, AeroSpace, Raycast and Hyprland/Wayland, plus scripts that install the packages."
     note: "macOS/scripts/setup.sh installs packages and links configs; CachyOS/00-pkgs-install.sh and 01-dotfiles-setup.sh rebuild the Arch side. The CrDroid_vayu scripts are kept as an archive for reference."
 
 ---

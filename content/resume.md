@@ -68,8 +68,8 @@ Cybersecurity and Systems Engineering undergraduate with strong foundations in l
   - Applied systems-level optimization principles across OSI layers to minimize transmission cost while maintaining reliability.
   - Exploring intellectual property protection for the protocol design.
 - **Development Environment Setup Automation** ([dotfiles](https://github.com/harshdeepsinghin/dotfiles)) · Bash, Linux, macOS, Git · Sep 2023 – Present
-  - Engineered a single-command provisioning script that sets up a fresh macOS system in 8 minutes, down from 40–60 minutes.
-  - Built 18 custom shell aliases and 10 reusable functions, automating routine workflows and disk cleanup.
+  - One-command provisioning for macOS and Arch-based setups using version-controlled dotfiles.
+  - Custom shell aliases and reusable functions for routine development and maintenance tasks.
 - **Homelab Infrastructure (Proxmox-based)** · Proxmox, Linux, Networking · Sep 2023 – Present
   - Designed isolated virtualized environments to experiment with networking, service deployment, and system behavior under controlled conditions.
   - Configured networking, service exposure, and system-level experimentation for infrastructure testing and deployment scenarios.
@@ -80,7 +80,7 @@ Cybersecurity and Systems Engineering undergraduate with strong foundations in l
 ## Certifications & Accomplishments {#certifications}
 
 - **GATE 2026 Qualified**
-- **Google: Foundations of Cybersecurity Certificate (Coursera)** · [Verify](https://www.coursera.org/account/accomplishments/verify/PEDMG7833KIV)
+- **Foundations of Cybersecurity**, a Google course on Coursera, March 2026 · [Verify](https://www.coursera.org/account/accomplishments/verify/PEDMG7833KIV)
 - **Eureka Jr. Semi-finalist**, E-Cell IIT Bombay (2021, 2022)
 - **Certification of Appreciation**, ASK (Ardas Samaj Kalyan) NGO
 

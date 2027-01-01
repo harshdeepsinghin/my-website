@@ -29,7 +29,6 @@ Hi! I'm **Harshdeep Singh**, a problem solver with a deep love for cybersecurity
 - **Markup & Documentation:** Skilled in Markdown, YAML, HTML for creating clear and effective documentation.
 - **Databases:** Comfortable with SQL, MySQL, and MariaDB.
 - **Operating Systems:** Experienced with Linux (Arch, Debian), macOS, and Windows.
-- **Research & OSINT:** Expert in open-source intelligence gathering and effective web research.
 - **Project Management & Agile Learning:** Organized, adaptable, and continuously improving workflows.
 
 ## Personal Philosophy
