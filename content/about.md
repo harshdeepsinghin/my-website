@@ -1,49 +1,34 @@
 ---
 title: "About"
 eyebrow: "Profile"
-description: "Privacy Engineer Intern at Razorpay, cybersecurity student, Linux user, the longer version."
-aliases:
-  - /who
-  - /info
+description: "Who I am, what I build and how I work: privacy engineering, security tools, Linux, and songs on the side."
 ---
 
-Hi! I'm **Harshdeep Singh**, a problem solver with a deep love for cybersecurity, privacy, Linux, and open-source software. I thrive on learning, creating, and sharing knowledge, always pushing the boundaries of what technology can do.
+I'm **Harshdeep Singh**. I'm a Privacy Engineer Intern at Razorpay, and I'm doing a B.Tech in Computer Science Engineering (Cyber Security) at UPES Dehradun. I live between Dehradun and Bengaluru.
 
-## Who I Am
+I like systems that say what they do and leave your data where it started. Most of what I build in my own time follows from that.
 
-- A rational thinker and critical problem solver who enjoys tackling complex challenges with logic and creativity.
-- A lifelong learner, constantly exploring new tech, methodologies, and frameworks.
-- A Privacy Engineer Intern at Razorpay, studying B.Tech in Computer Science Engineering (Cyber Security) at UPES Dehradun.
-- An active Linux user and advocate, currently running Arch-based CachyOS with a history of exploring Debian and more.
+## What I work on
 
-## My Passions
+- **Privacy engineering.** This is my job at Razorpay.
+- **Security tools.** [ExtensionAudit](https://github.com/harshdeepsinghin/extension-audit) reads a Chrome extension and gives it a risk score from 0 to 100. Every weight in the score is written down. [SenTriage](https://github.com/harshdeepsinghin/SenTriage) groups the output of a vulnerability scanner into one task per upgrade.
+- **Software that stays on your device.** [BackScroll](https://github.com/harshdeepsinghin/backscroll) reads an Instagram export in the browser and marks each claim as Fact, Pattern or Inference. [EkPause](https://github.com/harshdeepsinghin/ekpause) is a break reminder for macOS that makes no network calls.
+- **Low-bandwidth systems.** PehraSafe is my design for sending a live location in 9 to 13 bytes per update. The [résumé](/resume/) has the numbers.
+- **Linux.** My daily system is CachyOS, which is based on Arch. Before that I used Debian. My setup is in my [dotfiles](https://github.com/harshdeepsinghin/dotfiles).
 
-- **Cybersecurity & Privacy:** Diving deep into security research, privacy engineering, Linux hardening, and protecting digital ecosystems.
-- **Linux & FOSS:** Exploring, customizing, and contributing to free and open-source software communities.
-- **Productivity & Second Brain:** Mastering note-taking, organization, and knowledge management to optimize learning and execution.
+All of it is on the [projects page](/projects/).
 
+## How I work
 
-## Skills & Expertise
+I try to decide from evidence, and I write down why. I plan more than I ship, and I'm working on shipping sooner.
 
-- **Programming Languages:** Proficient in C, Python, Shell scripting (Bash, Fish, Zsh), and beginner-level Java.
-- **Markup & Documentation:** Skilled in Markdown, YAML, HTML for creating clear and effective documentation.
-- **Databases:** Comfortable with SQL, MySQL, and MariaDB.
-- **Operating Systems:** Experienced with Linux (Arch, Debian), macOS, and Windows.
-- **Project Management & Agile Learning:** Organized, adaptable, and continuously improving workflows.
+## Outside work
 
-## Personal Philosophy
+- My nickname is Lucky.
+- I write songs and raps, and play guitar, conga and drums. My music is out as [tatv](https://open.spotify.com/artist/0JMna4VWG7Pc7XN9XG79n6).
+- I qualified for the Dance India Dance selection in Dehradun and Delhi in 2017, and was a runner-up in group dance at Uurja and DIT Fest.
+- I like skating, and long discussions where people see things differently.
 
-I believe in **practicality and logic over emotion** when solving problems. Constant reflection and metacognition help me improve both personally and professionally. While I plan extensively, I’m working on balancing execution to make ideas come to life faster.
+## Contact
 
-## Fun Facts
-
-- Lucky is my nickname.
-- Qualified for Dance India Dance auditions twice in Dehradun and Delhi.
-- A runner-up in group dance competitions at Uurja Fest and DIT Fest.
-- Enjoy skating and educating others as a hobby.
-- Play guitar, congo and drums, and write songs and raps.
-- Enjoy long discussions and hearing multiple perspectives on a topic.
-
-Feel free to connect or explore my projects and knowledge base. I’m always open to collaborations, learning opportunities, and new conversations.
-
-**Find me online:** [Email](mailto:contact@harshdeepsingh.in) · [GitHub](https://github.com/harshdeepsinghin) · [LinkedIn](https://www.linkedin.com/in/harshdeepsinghin/) · [All socials](/socials)
+Email is best: [contact@harshdeepsingh.in](mailto:contact@harshdeepsingh.in). I'm also on [GitHub](https://github.com/harshdeepsinghin) and [LinkedIn](https://www.linkedin.com/in/harshdeepsinghin/). The [socials page](/socials/) has the rest.
