@@ -2,9 +2,15 @@
 <div class="wrap page not-found">
   <p class="eyebrow">Error 404</p>
   <h1>Signal lost.</h1>
-  <p class="article-lede">That page isn't here. It may have moved, or the link was wrong.</p>
+  <p class="article-lede">That page is not here. It may have moved, or the link was wrong.</p>
+  <div class="not-found-term" aria-hidden="true">
+    <div class="demo-bar"><span>~/harshdeepsingh.in</span><span>404</span></div>
+    <p><span class="nf-prompt">$</span> find this-page <span class="nf-err">not found</span></p>
+  </div>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="{{ "/" | relURL }}">Back home</a>
+    <a class="btn btn-primary" href="{{ "/projects/" | relURL }}">See the projects <span aria-hidden="true">→</span></a>
+    <a class="btn btn-ghost" href="{{ "/resume/" | relURL }}">Résumé</a>
+    <a class="btn btn-ghost" href="{{ "/" | relURL }}">Back home</a>
     <a class="btn btn-ghost" href="{{ "/search/" | relURL }}">Search posts</a>
   </div>
 </div>

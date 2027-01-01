@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (!matches.length) {
       var none = document.createElement('p');
       none.className = 'search-empty';
-      none.textContent = 'No results for “' + value + '”.';
+      none.textContent = 'No results for “' + value + '”. Try a shorter word, or see all posts.';
       results.appendChild(none);
       return;
     }

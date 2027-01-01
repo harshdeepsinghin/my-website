@@ -1782,6 +1782,20 @@ strong { color: var(--ink); font-weight: 600; }
 
 .not-found { max-width: 660px; padding-top: 96px; padding-bottom: 64px; }
 .not-found h1 { margin-bottom: 16px; font-size: clamp(2.6rem, 5.5vw, 4.2rem); letter-spacing: -0.04em; }
+.not-found-term {
+  margin-top: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.not-found-term .demo-bar { border-bottom: 1px solid var(--code-line); }
+.not-found-term p { margin: 0; padding: 18px 16px; }
+.nf-prompt { color: #8bf0b5; }
+.nf-err { color: #ffb86b; }
 
 /* ---------- responsive ---------- */
 
