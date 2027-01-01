@@ -4,6 +4,12 @@ title: "Harshdeep Singh"
 theme: shellterm
 disableAliases: true
 
+outputs:
+  home: [HTML, RSS]
+  section: [HTML]
+  taxonomy: [HTML]
+  term: [HTML]
+
 params:
   name: "Harshdeep Singh"
   website: "https://harshdeepsingh.in"
