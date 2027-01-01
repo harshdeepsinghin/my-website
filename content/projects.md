@@ -58,6 +58,16 @@ projects:
     after: "Select text, press Alt + S, and the search opens in the foreground or in a background tab, with Google, DuckDuckGo or a custom URL."
     note: "About 22 KB zipped, no dependencies, no build step. No tracking, no analytics, no data collection."
 
+  - slug: "moneyinfuture"
+    name: "MoneyInFuture"
+    lang: "Astro"
+    year: "2026"
+    stack: ["Astro", "JavaScript", "Cloudflare Workers", "D1", "KaTeX"]
+    live: "https://moneyinfuture.com"
+    before: "Most finance calculators bury the answer under ad trackers, and too many divide the annual rate by 12 when compounding monthly."
+    after: "25 finance calculators for mutual funds, SWP, retirement, FIRE, goals, portfolio and loans, with a tax setting in the SIP and lump sum ones. What you type, and the CSV and JSON exports, stay in the browser."
+    note: "Compounds with the monthly rate (1 + annualRate)^(1/12) − 1. Works in USD, GBP, EUR, INR and more. No ad trackers. An educational tool, not financial advice. The code is private."
+
   - slug: "dotfiles"
     name: "dotfiles"
     lang: "Shell"
