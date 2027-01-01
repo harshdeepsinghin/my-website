@@ -3,28 +3,57 @@ document.addEventListener('DOMContentLoaded', async function () {
   var results = document.getElementById('search-results');
   if (!input || !results) return;
 
+  function note(text) {
+    var p = document.createElement('p');
+    p.className = 'search-empty';
+    p.textContent = text;
+    results.textContent = '';
+    results.appendChild(p);
+  }
+
   var data = [];
+  var failed = false;
   try {
     var res = await fetch('/posts/index.json');
     if (res.ok) data = await res.json();
+    else failed = true;
   } catch (err) {
-    data = [];
+    failed = true;
   }
 
+  if (failed) {
+    note('The search index could not be loaded. Try again, or browse all posts.');
+    return;
+  }
   if (!data.length) {
-    var empty = document.createElement('p');
-    empty.className = 'search-empty';
-    empty.textContent = 'No posts indexed yet.';
-    results.appendChild(empty);
+    note('No posts indexed yet.');
     return;
   }
 
-  var fuse = new window.Fuse(data, {
-    keys: ['title', 'description', 'content'],
-    threshold: 0.3,
-    ignoreLocation: true,
-    includeScore: true
-  });
+  /* Fuse is optional: if its script is blocked or fails, fall back to a plain
+     case-insensitive substring match so the box still works. */
+  var fuse = null;
+  if (typeof window.Fuse === 'function') {
+    try {
+      fuse = new window.Fuse(data, {
+        keys: ['title', 'description', 'content'],
+        threshold: 0.3,
+        ignoreLocation: true,
+        includeScore: true
+      });
+    } catch (err) {
+      fuse = null;
+    }
+  }
+
+  function find(query) {
+    if (fuse) return fuse.search(query).map(function (m) { return m.item; });
+    var q = query.toLowerCase();
+    return data.filter(function (item) {
+      return ((item.title || '') + ' ' + (item.description || '') + ' ' + (item.content || ''))
+        .toLowerCase().indexOf(q) !== -1;
+    });
+  }
 
   function formatDate(iso) {
     return new Date(iso).toLocaleDateString(undefined, {
@@ -37,7 +66,9 @@ document.addEventListener('DOMContentLoaded', async function () {
   function renderRow(item) {
     var a = document.createElement('a');
     a.className = 'post-row';
-    a.href = item.permalink;
+    /* index.json may carry absolute production URLs; keep every click on this host. */
+    try { a.href = new URL(item.permalink, window.location.href).pathname; }
+    catch (err) { a.href = item.permalink; }
 
     var meta = document.createElement('div');
     meta.className = 'post-row-meta';
@@ -73,7 +104,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     results.textContent = '';
     if (!value) return;
 
-    var matches = fuse.search(value);
+    var matches = find(value);
     if (!matches.length) {
       var none = document.createElement('p');
       none.className = 'search-empty';
@@ -84,7 +115,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     var frag = document.createDocumentFragment();
     matches.forEach(function (match) {
-      frag.appendChild(renderRow(match.item));
+      frag.appendChild(renderRow(match));
     });
     results.appendChild(frag);
   });
