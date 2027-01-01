@@ -30,7 +30,7 @@ Privacy Engineer Intern and computer science student with a focus on cyber secur
 - **Razorpay** · *Privacy Engineer Intern* · Present
 - **IBM SkillsBuild** · *Security Engineering Intern* · Jun 2025 – Jul 2025
   - Built ExtensionAudit, a browser-extension security auditing platform using FastAPI, Next.js, TypeScript and SQLAlchemy, with static analysis for risky JavaScript patterns, permission abuse, trackers and cryptojacking.
-  - Designed a weighted risk-scoring engine across permissions, code findings, privacy, reputation and maintenance, and implemented a Manifest V3 bridge for installed-extension enumeration and CORS-free CRX analysis.
+  - Designed a weighted risk-scoring engine across permissions, code findings, privacy, reputation and maintenance, with a Manifest V3 bridge for installed-extension listing and CORS-free CRX analysis.
 - **Ardas Samaj Kalyan (ASK), Dehradun** · *Social Intern* · Jun 2024 – Jul 2024
   - Held cyber safety sessions for more than 200 people.
   - Helped local entrepreneurs with their digital presence and basic data tracking.
