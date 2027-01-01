@@ -186,6 +186,7 @@
     y = Math.max(0, Math.min(maxY, y));
     var delta = y - startY;
     if (Math.abs(delta) < 1) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { jumpTo(y); return; }
     var jump = mode === 'jump';
     var dur = duration || (jump
       ? Math.max(280, Math.min(420, 230 + Math.abs(delta) * 0.12))
@@ -209,42 +210,7 @@
     frame = requestAnimationFrame(step);
   }
 
-  function settlePoint() {
-    var vh = vhNow();
-    var y = yNow();
-    var maxY = Math.max(0, document.documentElement.scrollHeight - vh);
-    var room = vh - visibleTop();
-    if (y < 6 || y >= maxY - 4) return null;
-    var best = null;
-    var bestDist = Infinity;
-    for (var i = 0; i < hunks.length; i++) {
-      var h = hunks[i];
-      /* Tall cards (e.g. opened details) keep normal free scrolling. */
-      if (h.offsetHeight > room - 16) continue;
-      var target = targetFor(h);
-      var dist = Math.abs(target - y);
-      if (dist < bestDist) { bestDist = dist; best = { h: h, y: target }; }
-    }
-    if (!best) return null;
-    return { slug: slugOf(best.h), y: best.y, dist: bestDist, vh: vh };
-  }
-
-  function settle() {
-    if (guiding || railUserActive || railTouching || pageTouchActive) return;
-    if (Date.now() < suppressUntil || Date.now() < readyAt) return;
-    var ae = document.activeElement;
-    if (ae && ae !== document.body && ae.closest &&
-        ae.closest('.hunk a, .hunk summary, .hunk button, .hunk details') &&
-        ae.matches && ae.matches(':focus-visible')) return;
-    var p = settlePoint();
-    if (!p) return;
-    /* Between two cards the nearest one is always inside this band; at the hero or end it is not. */
-    if (p.dist > Math.max(260, p.vh * 0.42)) return;
-    /* Leave the hero alone until the first card is almost in the focus zone. */
-    if (p.slug === slugOf(hunks[0]) && yNow() < p.y - 90) return;
-    activate(p.slug);
-    if (p.dist > 1.5) animateTo(p.y);
-  }
+  function settle() {}   // the reader decides where the page stops
 
   function schedule() {
     if (guiding || railUserActive || pageTouchActive) return;
@@ -284,40 +250,6 @@
     }, { passive: true });
   }
 
-  function stepCard(dir) {
-    if (!hunks.length) return false;
-    var idx = -1;
-    for (var i = 0; i < hunks.length; i++) {
-      if (slugOf(hunks[i]) === lastSlug) { idx = i; break; }
-    }
-    if (idx < 0) idx = 0;
-    var next = idx + dir;
-    if (next < 0 || next >= hunks.length) return false;
-    var h = hunks[next];
-    var slug = slugOf(h);
-    abortRailFollow();
-    clearTimeout(guideTimer);
-    clearTimeout(railSettleTimer);
-    railSettleTimer = 0;
-    cancelAnim();
-    activate(slug, narrowMq.matches ? { fromRail: true } : undefined);
-    if (history.replaceState) history.replaceState(null, '', '#file-' + slug);
-    animateTo(targetFor(h), 0, 'jump');
-    if (narrowMq.matches) pageDriveRail();
-    suppressUntil = Date.now() + 520;
-    return true;
-  }
-
-  /* Up/down keys walk through project cards on the projects page. */
-  window.addEventListener('keydown', function (ev) {
-    if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-    if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
-    var t = ev.target;
-    if (t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
-    ev.preventDefault();
-    stepCard(ev.key === 'ArrowDown' ? 1 : -1);
-  });
-
   function abortRailFollow() {
     clearTimeout(railSettleTimer);
     railSettleTimer = 0;
@@ -339,8 +271,6 @@
   /* Any fresh user input outside the rail takes control back immediately. */
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (name) {
     window.addEventListener(name, function (ev) {
-      /* Arrow keys are owned by the card stepper, which begins its own glide. */
-      if (name === 'keydown' && ev && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) return;
       var inRail = nav && ev && ev.target && nav.contains && nav.contains(ev.target);
       if (name === 'wheel' && inRail && ev && Math.abs(ev.deltaX) <= Math.abs(ev.deltaY) && !ev.shiftKey) {
         inRail = false;
@@ -584,27 +514,7 @@
       railRaf = requestAnimationFrame(function () {
         railRaf = 0;
         syncRailFade();
-        if (!narrowMq.matches) return;
-        if (pageRailActive || (nav && nav.classList.contains('rail-page-sync'))) return;
-        if (railProgrammatic || railIgnoreScroll) return;
-        if (!railUserActive) {
-          railUserActive = true;
-          if (railGestureStartX === null) {
-            railGestureStartX = nav.scrollLeft;
-            railGestureStartY = yNow();
-          }
-          if (railIndex === null && lastSlug) {
-            var anchors = railAnchors || buildRailAnchors();
-            if (anchors) {
-              for (var ai = 0; ai < anchors.length; ai++) {
-                if (anchors[ai].slug === lastSlug) { railIndex = ai; break; }
-              }
-            }
-          }
-        }
-        railFollow();
-        clearTimeout(railSettleTimer);
-        railSettleTimer = setTimeout(railSettle, 180);
+        return;   // swiping the tabs only moves the tabs
       });
     }, { passive: true });
 
