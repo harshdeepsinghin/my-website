@@ -1,4 +1,35 @@
+/*
+  Content-Security-Policy: default-src 'none'; base-uri 'self'; connect-src 'self' https://cloudflareinsights.com; font-src 'self'; form-action 'self'; frame-ancestors 'none'; frame-src https://www.youtube-nocookie.com; img-src 'self' data:; manifest-src 'self'; object-src 'none'; script-src 'self' 'sha256-L0WCbPE8oB8SE/LRKQ5HCr7GPN3CUnK0XO/68odjP3Q=' 'sha256-2+1zXOwI4GC0tXY5dOM92XNiwwSfh4yn0z4qtc5t9wM=' 'sha256-peUYIMbutO9C5r7ph8oZsM3JK5PWFLhe0YjKqVw5lRA=' 'sha256-oBZSkmjXRJAy8/IV2Hg9m/uPf3/TKEYUrHnYxsl7WcE=' https://static.cloudflareinsights.com; style-src 'self'; style-src-attr 'unsafe-inline'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=86400
+
+/css/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/files/*.pdf
+  ! Content-Security-Policy
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, must-revalidate
+
 https://dev.harshdeepsingh.in/*
   X-Robots-Tag: noindex, nofollow
+
 https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex, nofollow

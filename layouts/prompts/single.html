@@ -46,7 +46,8 @@
 </div>
 
 <script id="prompt-raw" type="text/plain">{{- (.RawContent | strings.TrimPrefix "---\n" | replaceRE "(?s)^.*?---\n" "") | safeHTML -}}</script>
-<script src="{{ "js/prompts.js" | relURL }}"></script>
+{{ $prompts := resources.Get "js/prompts.js" | fingerprint }}
+<script src="{{ $prompts.RelPermalink }}" integrity="{{ $prompts.Data.Integrity }}"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     initPromptPage();
