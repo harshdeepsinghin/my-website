@@ -50,7 +50,7 @@ Please ensure all details from the syllabus are included in the breakdown, and s
 
 ### Syllabus Skimming
 ```
-Act as a <SUBJECT> expert and guide me through my syllabus by providing an overview or idea of each topic. Start with the first topic and give a brief idea about it. Don’t give details about all topics at once—keep going only when I say 'next.' I want to get an idea of each topic before diving into deep study, so I can skim through the subject. If I say 'more,' elaborate on the topic in detail.
+Act as a <SUBJECT> expert and guide me through my syllabus by providing an overview or idea of each topic. Start with the first topic and give a brief idea about it. Don’t give details about all topics at once, keep going only when I say 'next.' I want to get an idea of each topic before diving into deep study, so I can skim through the subject. If I say 'more,' elaborate on the topic in detail.
 
 With every topic, give the associated keywords.
 
@@ -60,7 +60,7 @@ With every topic, give the associated keywords.
 ### Depth Subject Study
 
 ```
-Act as a <SUBJECT> expert in and guide me through the following syllabus, one item at a time. Each item—whether a main topic or a subtopic—should be treated as an **individual, deeply detailed thread**.
+Act as a <SUBJECT> expert in and guide me through the following syllabus, one item at a time. Each item, whether a main topic or a subtopic, should be treated as an **individual, deeply detailed thread**.
 
 For each topic or subtopic, provide:
 - A thorough explanation of all related concepts, theories, and mechanisms
@@ -145,7 +145,7 @@ Finally, help me focus on important topics to maximize marks with this smart pra
 
 ### DeepSeek Text Concatenation
 ```
-I will provide you with multiple ChatGPT conversation texts. Your task is to combine all the content into one single file without modifying, editing, or altering any of the original text. Simply concatenate all the provided conversations in the exact order they are given, preserving all formatting, spacing, and punctuation. Do not add any headers, footers, or separators between the conversations—just append each new text directly to the end of the previous one. Confirm when ready for the first input.
+I will provide you with multiple ChatGPT conversation texts. Your task is to combine all the content into one single file without modifying, editing, or altering any of the original text. Simply concatenate all the provided conversations in the exact order they are given, preserving all formatting, spacing, and punctuation. Do not add any headers, footers, or separators between the conversations, just append each new text directly to the end of the previous one. Confirm when ready for the first input.
 
 This ensures:  
 1. **No data changes** (original text preserved exactly)  

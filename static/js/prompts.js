@@ -1,5 +1,5 @@
 /**
- * Prompt lab — placeholders, form generation, preview, copy, and run-with-AI.
+ * Prompt lab: placeholders, form generation, preview, copy, and run-with-AI.
  */
 
 var AI_URLS = {
@@ -45,7 +45,7 @@ function generateFormInputs(placeholders, formElement) {
   if (!placeholders.length) {
     var note = document.createElement('p');
     note.className = 'prompt-hint';
-    note.textContent = 'No parameters needed — copy the prompt or run it as is.';
+    note.textContent = 'No parameters needed, copy the prompt or run it as is.';
     formElement.appendChild(note);
     return;
   }

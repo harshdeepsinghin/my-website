@@ -1,13 +1,13 @@
 ---
 title: "My Cryptography Learning Journey"
-description: "The resources, videos and concepts I used to learn cryptography — from the fundamentals to public-key cryptography."
+description: "The resources, videos and concepts I used to learn cryptography, from the fundamentals to public-key cryptography."
 date: 2023-12-20T00:00:00
 lastmod: 2025-12-09 12:19:08
 tags: ["cryptography", "RSA", "Diffie-Hellman", "security"]
 categories: ["Guide"]
 draft: false
 ---
-This post documents my personal journey of learning cryptography. I’ve curated and organized the exact resources, videos, and concepts I used—starting from foundational math to public key cryptography. If you're someone starting out or struggling with the core ideas, this learning path might give you the clarity and structure you need.
+This post documents my personal journey of learning cryptography. I’ve curated and organized the exact resources, videos, and concepts I used, starting from foundational math to public key cryptography. If you're someone starting out or struggling with the core ideas, this learning path might give you the clarity and structure you need.
 
 ## 1. Cryptography Fundamentals
 

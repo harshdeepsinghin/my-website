@@ -32,6 +32,20 @@
   var total = hunks.length;
   var lastSlug = null;
   var ticking = false;
+  var railTouching = false;
+  var railUserActive = false;
+  var railSettleTimer = 0;
+  var railProgrammatic = false;
+  var navProgrammaticTimer = 0;
+  var railAnchors = null;
+  var railCell = 138;
+  var railIndex = null;
+  var railGestureStartX = null;
+  var railGestureStartY = null;
+  var railIgnoreScroll = false;
+  var railIgnoreTimer = 0;
+  var pageRailActive = false;
+  var pageRailTimer = 0;
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function slugOf(h) { return h.id.replace(/^file-/, ''); }
@@ -87,24 +101,38 @@
     nav.classList.toggle('can-right', overflowing && nav.scrollLeft < max - 2);
   }
 
-  function centerPill(link) {
-    if (!nav || nav.scrollWidth <= nav.clientWidth + 1) return;
-    var left = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
-    if (nav.scrollTo) nav.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
+  function railCenterX(link) {
+    var nr = nav.getBoundingClientRect();
+    var lr = link.getBoundingClientRect();
+    return (lr.left - nr.left) + nav.scrollLeft + link.offsetWidth / 2;
   }
 
-  function activate(slug) {
+  function centerPill(link) {
+    if (!nav || nav.scrollWidth <= nav.clientWidth + 1) return;
+    if (railTouching || railUserActive) return;
+    var left = railCenterX(link) - nav.clientWidth / 2;
+    left = Math.max(0, Math.min(nav.scrollWidth - nav.clientWidth, left));
+    if (Math.abs(left - nav.scrollLeft) < 1) return;
+    railProgrammatic = true;
+    clearTimeout(navProgrammaticTimer);
+    navProgrammaticTimer = setTimeout(function () { railProgrammatic = false; }, reduceMotion ? 160 : 850);
+    if (nav.scrollTo) nav.scrollTo({ left: left, behavior: reduceMotion ? 'auto' : 'smooth' });
+    else nav.scrollLeft = left;
+  }
+
+  function activate(slug, opts) {
     if (slug === lastSlug) return;
     var idx = -1;
     hunks.forEach(function (h, i) { if (slugOf(h) === slug) idx = i; });
     if (idx < 0) return;
     lastSlug = slug;
+    var fromRail = !!(opts && opts.fromRail);
     Object.keys(links).forEach(function (k) {
       var on = k === slug;
       links[k].classList.toggle('is-active', on);
       if (on) {
         links[k].setAttribute('aria-current', 'location');
-        centerPill(links[k]);
+        if (!fromRail && !narrowMq.matches) centerPill(links[k]);
       } else {
         links[k].removeAttribute('aria-current');
       }
@@ -120,6 +148,7 @@
   /* Which card owns the vertical centre of the usable viewport? */
   function spy() {
     ticking = false;
+    if (guiding || railUserActive) return;
     var line = centerLine();
     var current = null;
     var bestDist = Infinity;
@@ -140,6 +169,7 @@
   var guiding = false;
   var suppressUntil = 0;
   var readyAt = Date.now() + 420;
+  var pageTouchActive = false;
 
   function cancelAnim() {
     if (frame) { cancelAnimationFrame(frame); frame = 0; }
@@ -156,18 +186,17 @@
     y = Math.max(0, Math.min(maxY, y));
     var delta = y - startY;
     if (Math.abs(delta) < 1) return;
-    if (reduceMotion) { jumpTo(y); suppressUntil = Date.now() + 140; return; }
     var jump = mode === 'jump';
     var dur = duration || (jump
-      ? Math.max(240, Math.min(340, 190 + Math.abs(delta) * 0.09))
-      : Math.max(170, Math.min(280, 150 + Math.sqrt(Math.abs(delta)) * 6.5)));
+      ? Math.max(280, Math.min(420, 230 + Math.abs(delta) * 0.12))
+      : Math.max(260, Math.min(440, 230 + Math.sqrt(Math.abs(delta)) * 12)));
     var start = (window.performance && performance.now) ? performance.now() : Date.now();
     guiding = true;
     function step(now) {
       var p = Math.min(1, (now - start) / dur);
-      var e = jump
-        ? (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2)
-        : 1 - Math.pow(1 - p, 3);
+      /* Ease in and out for settling so snapping starts from rest and lands
+         softly instead of lurching off on the first frame. */
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
       jumpTo(startY + delta * e);
       if (p < 1) {
         frame = requestAnimationFrame(step);
@@ -201,7 +230,7 @@
   }
 
   function settle() {
-    if (guiding || reduceMotion) return;
+    if (guiding || railUserActive || railTouching || pageTouchActive) return;
     if (Date.now() < suppressUntil || Date.now() < readyAt) return;
     var ae = document.activeElement;
     if (ae && ae !== document.body && ae.closest &&
@@ -218,30 +247,105 @@
   }
 
   function schedule() {
-    if (guiding) return;
+    if (guiding || railUserActive || pageTouchActive) return;
     clearTimeout(guideTimer);
-    guideTimer = setTimeout(settle, 90);
+    guideTimer = setTimeout(settle, 70);
   }
+
+  /* Never snap while a finger is still resting on the page; wait until release. */
+  window.addEventListener('touchstart', function () {
+    pageTouchActive = true;
+    clearTimeout(guideTimer);
+  }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (name) {
+    window.addEventListener(name, function () {
+      pageTouchActive = false;
+      clearTimeout(guideTimer);
+      guideTimer = setTimeout(settle, 70);
+    }, { passive: true });
+  });
 
   window.addEventListener('scroll', function () {
     if (!ticking) {
       ticking = true;
-      requestAnimationFrame(spy);
+      requestAnimationFrame(function () {
+        spy();
+        if (narrowMq.matches) pageDriveRail();
+      });
     }
     schedule();
   }, { passive: true });
 
   if ('onscrollend' in window) {
     window.addEventListener('scrollend', function () {
-      if (guiding || reduceMotion) return;
+      if (guiding) return;
       clearTimeout(guideTimer);
       settle();
     }, { passive: true });
   }
 
-  /* Any fresh user input takes control back immediately. */
+  function stepCard(dir) {
+    if (!hunks.length) return false;
+    var idx = -1;
+    for (var i = 0; i < hunks.length; i++) {
+      if (slugOf(hunks[i]) === lastSlug) { idx = i; break; }
+    }
+    if (idx < 0) idx = 0;
+    var next = idx + dir;
+    if (next < 0 || next >= hunks.length) return false;
+    var h = hunks[next];
+    var slug = slugOf(h);
+    abortRailFollow();
+    clearTimeout(guideTimer);
+    clearTimeout(railSettleTimer);
+    railSettleTimer = 0;
+    cancelAnim();
+    activate(slug, narrowMq.matches ? { fromRail: true } : undefined);
+    if (history.replaceState) history.replaceState(null, '', '#file-' + slug);
+    animateTo(targetFor(h), 0, 'jump');
+    if (narrowMq.matches) pageDriveRail();
+    suppressUntil = Date.now() + 520;
+    return true;
+  }
+
+  /* Up/down keys walk through project cards on the projects page. */
+  window.addEventListener('keydown', function (ev) {
+    if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    if (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp') return;
+    var t = ev.target;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+    ev.preventDefault();
+    stepCard(ev.key === 'ArrowDown' ? 1 : -1);
+  });
+
+  function abortRailFollow() {
+    clearTimeout(railSettleTimer);
+    railSettleTimer = 0;
+    if (railUserActive) {
+      /* A fresh vertical gesture won over the rail: let any leftover rail
+         momentum finish without pulling the page along with it. */
+      railIgnoreScroll = true;
+      clearTimeout(railIgnoreTimer);
+      railIgnoreTimer = setTimeout(function () { railIgnoreScroll = false; }, 260);
+    }
+    railUserActive = false;
+    railTouching = false;
+    railIndex = null;
+    railGestureStartX = null;
+    railGestureStartY = null;
+    if (barEl) barEl.style.removeProperty('transition');
+  }
+
+  /* Any fresh user input outside the rail takes control back immediately. */
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (name) {
-    window.addEventListener(name, function () {
+    window.addEventListener(name, function (ev) {
+      /* Arrow keys are owned by the card stepper, which begins its own glide. */
+      if (name === 'keydown' && ev && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) return;
+      var inRail = nav && ev && ev.target && nav.contains && nav.contains(ev.target);
+      if (name === 'wheel' && inRail && ev && Math.abs(ev.deltaX) <= Math.abs(ev.deltaY) && !ev.shiftKey) {
+        inRail = false;
+      }
+      if (!inRail) abortRailFollow();
       if (guiding) cancelAnim();
       clearTimeout(guideTimer);
       suppressUntil = 0;
@@ -257,12 +361,23 @@
       hunks.forEach(function (x) { if (slugOf(x) === slug) h = x; });
       if (!h) return;
       ev.preventDefault();
+      railTouching = false;
+      railUserActive = false;
+      railProgrammatic = false;
+      clearTimeout(navProgrammaticTimer);
+      railIndex = null;
+      railGestureStartX = null;
+      railGestureStartY = null;
+      clearTimeout(railSettleTimer);
+      railSettleTimer = 0;
+      if (barEl) barEl.style.removeProperty('transition');
       cancelAnim();
       clearTimeout(guideTimer);
-      activate(slug);
+      activate(slug, narrowMq.matches ? { fromRail: true } : undefined);
       var y = targetFor(h);
       if (history.pushState) history.pushState(null, '', '#file-' + slug);
       animateTo(y, 0, 'jump');
+      if (narrowMq.matches) pageDriveRail();
       suppressUntil = Date.now() + 430;
     });
   });
@@ -278,24 +393,282 @@
     });
   });
 
+  function centeredRailSlug() {
+    if (!nav) return null;
+    var nr = nav.getBoundingClientRect();
+    var center = nav.scrollLeft + nav.clientWidth / 2;
+    var best = null;
+    var bestDist = Infinity;
+    list.forEach(function (a) {
+      var ar = a.getBoundingClientRect();
+      var c = (ar.left - nr.left) + nav.scrollLeft + a.offsetWidth / 2;
+      var d = Math.abs(c - center);
+      if (d < bestDist) { bestDist = d; best = a; }
+    });
+    return best ? best.getAttribute('data-rail') : null;
+  }
+
+  function hunkForSlug(slug) {
+    for (var i = 0; i < hunks.length; i++) {
+      if (slugOf(hunks[i]) === slug) return hunks[i];
+    }
+    return null;
+  }
+
+  function buildRailAnchors() {
+    if (!narrowMq.matches || !nav || !list.length) return null;
+    var nr = nav.getBoundingClientRect();
+    var maxX = Math.max(0, nav.scrollWidth - nav.clientWidth);
+    var anchors = [];
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      var h = hunkForSlug(a.getAttribute('data-rail'));
+      if (!h) return null;
+      var ar = a.getBoundingClientRect();
+      var center = (ar.left - nr.left) + nav.scrollLeft + a.offsetWidth / 2;
+      var x = Math.max(0, Math.min(maxX, center - nav.clientWidth / 2));
+      anchors.push({ x: x, y: targetFor(h), slug: a.getAttribute('data-rail') });
+    }
+    railAnchors = anchors;
+    if (anchors.length > 1) railCell = Math.abs(anchors[1].x - anchors[0].x) || 138;
+    return anchors;
+  }
+
+  function invalidateRailAnchors() { railAnchors = null; }
+
+  function mapRailX(anchors, x) {
+    var n = anchors.length;
+    if (x <= anchors[0].x) return { pos: 0, y: anchors[0].y };
+    if (x >= anchors[n - 1].x) return { pos: n - 1, y: anchors[n - 1].y };
+    for (var i = 0; i < n - 1; i++) {
+      if (x >= anchors[i].x && x <= anchors[i + 1].x) {
+        var span = anchors[i + 1].x - anchors[i].x;
+        var frac = span > 0 ? (x - anchors[i].x) / span : 0;
+        return { pos: i + frac, y: anchors[i].y + (anchors[i + 1].y - anchors[i].y) * frac };
+      }
+    }
+    return { pos: n - 1, y: anchors[n - 1].y };
+  }
+
+  function mapRailY(anchors, y) {
+    var n = anchors.length;
+    if (y <= anchors[0].y) return { pos: 0, x: anchors[0].x };
+    if (y >= anchors[n - 1].y) return { pos: n - 1, x: anchors[n - 1].x };
+    for (var i = 0; i < n - 1; i++) {
+      var y0 = anchors[i].y, y1 = anchors[i + 1].y;
+      if (y >= y0 && y <= y1) {
+        var span = y1 - y0;
+        var frac = span > 0 ? (y - y0) / span : 0;
+        return {
+          pos: i + frac,
+          x: anchors[i].x + (anchors[i + 1].x - anchors[i].x) * frac
+        };
+      }
+    }
+    return { pos: n - 1, x: anchors[n - 1].x };
+  }
+
+  /* While the page scrolls vertically, the rail follows the same progress curve
+     so both axes stay locked together in either direction. */
+  function pageDriveRail() {
+    if (!narrowMq.matches || !nav || !list.length || !hunks.length) return;
+    if (railUserActive) return;
+    var anchors = railAnchors || buildRailAnchors();
+    if (!anchors || anchors.length < 2) return;
+    if (!pageRailActive) {
+      pageRailActive = true;
+      nav.classList.add('rail-page-sync');
+    }
+    clearTimeout(pageRailTimer);
+    pageRailTimer = setTimeout(releasePageRail, 240);
+    railProgrammatic = false;
+    clearTimeout(navProgrammaticTimer);
+    var mapped = mapRailY(anchors, yNow());
+    if (Math.abs(nav.scrollLeft - mapped.x) >= 0.5) {
+      try { nav.scrollLeft = mapped.x; } catch (e) {}
+    }
+    if (barEl) {
+      barEl.style.transition = 'none';
+      barEl.style.width = (((mapped.pos + 1) / total) * 100).toFixed(2) + '%';
+    }
+    syncRailFade();
+  }
+
+  function releasePageRail() {
+    pageRailTimer = 0;
+    pageRailActive = false;
+    if (barEl) barEl.style.removeProperty('transition');
+  }
+
+  function stopPageRail() {
+    clearTimeout(pageRailTimer);
+    pageRailTimer = 0;
+    pageRailActive = false;
+    if (nav) nav.classList.remove('rail-page-sync');
+    if (barEl) barEl.style.removeProperty('transition');
+  }
+
+  /* While the user scrolls the rail horizontally, map rail progress continuously
+     onto vertical scroll position instead of animating item-by-item jumps. */
+  function railFollow() {
+    if (!narrowMq.matches || !nav || !list.length || !hunks.length) return;
+    var anchors = railAnchors || buildRailAnchors();
+    if (!anchors || anchors.length < 2) return;
+
+    var x = nav.scrollLeft;
+    var mapped = mapRailX(anchors, x);
+    var pos = mapped.pos;
+    var y = mapped.y;
+
+    /* Blend away any offset if a gesture starts while the page is resting mid-card. */
+    if (railGestureStartX !== null && railCell > 0) {
+      var startMapped = mapRailX(anchors, railGestureStartX).y;
+      var offset = railGestureStartY - startMapped;
+      if (offset) {
+        var decay = Math.max(0, 1 - Math.abs(x - railGestureStartX) / railCell);
+        if (decay > 0) y += offset * decay;
+      }
+    }
+
+    var nearest = Math.round(pos);
+    if (railIndex !== null && nearest !== railIndex && Math.abs(pos - railIndex) < 0.55) nearest = railIndex;
+    railIndex = nearest;
+    var slug = anchors[nearest].slug;
+    if (slug && slug !== lastSlug) activate(slug, { fromRail: true });
+    if (barEl) {
+      barEl.style.transition = 'none';
+      barEl.style.width = (((pos + 1) / total) * 100).toFixed(2) + '%';
+    }
+    cancelAnim();
+    clearTimeout(guideTimer);
+    if (Math.abs(y - yNow()) >= 0.5) jumpTo(y);
+    suppressUntil = Date.now() + 430;
+  }
+
+  function railSettle() {
+    railSettleTimer = 0;
+    if (!narrowMq.matches || !railUserActive) return;
+    var slug = centeredRailSlug();
+    railUserActive = false;
+    railTouching = false;
+    railIndex = null;
+    railGestureStartX = null;
+    railGestureStartY = null;
+    if (barEl) barEl.style.removeProperty('transition');
+    if (!slug) return;
+    var h = hunkForSlug(slug);
+    if (!h) return;
+    if (lastSlug !== slug) activate(slug, { fromRail: true });
+    cancelAnim();
+    clearTimeout(guideTimer);
+    if (history.replaceState) history.replaceState(null, '', '#file-' + slug);
+    var targetY = targetFor(h);
+    if (Math.abs(targetY - yNow()) > 1) animateTo(targetY);
+    suppressUntil = Date.now() + 430;
+  }
+
   if (nav) {
     var railRaf = 0;
+    function prepareRailStart() {
+      stopPageRail();
+      railProgrammatic = false;
+      railIgnoreScroll = false;
+      clearTimeout(navProgrammaticTimer);
+      clearTimeout(railIgnoreTimer);
+      railGestureStartX = nav.scrollLeft;
+      railGestureStartY = yNow();
+    }
+
     nav.addEventListener('scroll', function () {
       if (railRaf) return;
-      railRaf = requestAnimationFrame(function () { railRaf = 0; syncRailFade(); });
+      railRaf = requestAnimationFrame(function () {
+        railRaf = 0;
+        syncRailFade();
+        if (!narrowMq.matches) return;
+        if (pageRailActive || (nav && nav.classList.contains('rail-page-sync'))) return;
+        if (railProgrammatic || railIgnoreScroll) return;
+        if (!railUserActive) {
+          railUserActive = true;
+          if (railGestureStartX === null) {
+            railGestureStartX = nav.scrollLeft;
+            railGestureStartY = yNow();
+          }
+          if (railIndex === null && lastSlug) {
+            var anchors = railAnchors || buildRailAnchors();
+            if (anchors) {
+              for (var ai = 0; ai < anchors.length; ai++) {
+                if (anchors[ai].slug === lastSlug) { railIndex = ai; break; }
+              }
+            }
+          }
+        }
+        railFollow();
+        clearTimeout(railSettleTimer);
+        railSettleTimer = setTimeout(railSettle, 180);
+      });
     }, { passive: true });
+
+    ['pointerdown', 'touchstart'].forEach(function (name) {
+      nav.addEventListener(name, function () {
+        railTouching = true;
+        prepareRailStart();
+      }, { passive: true });
+    });
+
+    nav.addEventListener('wheel', function (ev) {
+      if (!narrowMq.matches) return;
+      if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY) || ev.shiftKey) {
+        prepareRailStart();
+      }
+    }, { passive: true });
+
+    /* pointercancel fires when a touch turns into a native scroll; keep
+       railTouching through the gesture and clear it on release anywhere. */
+    function endRailTouch(ev) {
+      if (ev && ev.type === 'pointercancel' && ev.pointerType === 'touch') return;
+      railTouching = false;
+    }
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(function (name) {
+      window.addEventListener(name, endRailTouch, { passive: true });
+    });
+
+    if ('onscrollend' in window) {
+      nav.addEventListener('scrollend', function () {
+        syncRailFade();
+        railIgnoreScroll = false;
+        clearTimeout(railIgnoreTimer);
+        if (railProgrammatic) {
+          railProgrammatic = false;
+          clearTimeout(navProgrammaticTimer);
+          return;
+        }
+        if (!narrowMq.matches || !railUserActive) return;
+        clearTimeout(railSettleTimer);
+        railSettleTimer = setTimeout(railSettle, 20);
+      }, { passive: true });
+    }
   }
   window.addEventListener('resize', function () {
+    invalidateRailAnchors();
     layoutRail();
     syncRailFade();
     spy();
+    if (narrowMq.matches) pageDriveRail();
   });
+  if (window.ResizeObserver && files) {
+    new ResizeObserver(function () { invalidateRailAnchors(); }).observe(files);
+  }
+  document.addEventListener('toggle', function () { invalidateRailAnchors(); }, true);
 
   layoutRail();
   spy();
+  if (narrowMq.matches) pageDriveRail();
   syncRailFade();
   files.classList.add('has-focus');
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(function () { layoutRail(); spy(); });
+    document.fonts.ready.then(function () {
+      invalidateRailAnchors(); layoutRail(); spy();
+      if (narrowMq.matches) pageDriveRail();
+    });
   }
 })();

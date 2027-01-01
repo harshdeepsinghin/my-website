@@ -1,7 +1,7 @@
 ---
 title: "Socials"
 eyebrow: "Elsewhere"
-description: "Where to find Harshdeep Singh online — professional and personal."
+description: "Where to find Harshdeep Singh online, professional and personal."
 aliases:
   - /social
   - /link
@@ -49,13 +49,13 @@ groups:
         note: "Music and the occasional update."
         url: "https://www.instagram.com/tatvmusic"
         icon: "instagram"
-      - title: "Spotify — listening"
+      - title: "Spotify, listening"
         tone: "spotify"
         sub: "What's on repeat"
         note: "Playlists and the current rotation."
         url: "https://open.spotify.com/user/zgearbiszvaowgdl6yvyx362k"
         icon: "spotify"
-      - title: "Spotify — artist"
+      - title: "Spotify, artist"
         tone: "spotify"
         sub: "tatv"
         note: "Music I make as tatv."

@@ -7,7 +7,7 @@ category: "Study"
 ai: ["chatgpt", "perplexity", "phind"]
 ---
 
-Act as a {{subject}} expert and guide me through the following syllabus, one item at a time. Each item—whether a main topic or a subtopic—should be treated as an **individual, deeply detailed thread**.
+Act as a {{subject}} expert and guide me through the following syllabus, one item at a time. Each item, whether a main topic or a subtopic, should be treated as an **individual, deeply detailed thread**.
 
 For each topic or subtopic, provide:
 - A thorough explanation of all related concepts, theories, and mechanisms

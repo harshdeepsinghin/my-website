@@ -2,34 +2,45 @@
   /* ---------- rotating headline (B) ---------- */
   var track = document.getElementById('rotTrack');
   if (track) {
-    var words = track.querySelectorAll('.rot-word');
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.rot-tab'));
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var i = 0, timer = null;
+    var words = Array.prototype.slice.call(track.querySelectorAll('.rot-word'));
+    var count = words.length;
+    if (count) {
+      var LINE = 1.32;
+      /* Top-to-bottom order reversed after the first word so every step moves
+         the track downward while cycling 1 -> 2 -> 3 -> 1. Two copies keep the
+         reset visually seamless. */
+      var order = [0];
+      for (var oi = count - 1; oi >= 1; oi--) order.push(oi);
+      var frag = document.createDocumentFragment();
+      for (var rep = 0; rep < 2; rep++) {
+        for (var j = 0; j < order.length; j++) {
+          frag.appendChild(words[order[j]].cloneNode(true));
+        }
+      }
+      track.innerHTML = '';
+      track.appendChild(frag);
 
-    function delay() { return 2000; }
-    function set(idx, user) {
-      i = ((idx % words.length) + words.length) % words.length;
-      track.style.transform = 'translateY(-' + (i * 1.32) + 'em)';
-      tabs.forEach(function (t) {
-        var on = Number(t.dataset.i) === i;
-        t.classList.toggle('is-active', on);
-        t.setAttribute('aria-pressed', String(on));
-      });
-      if (user) restart();
+      var pos = 0;
+      function place(reset) {
+        if (reset) track.style.transition = 'none';
+        track.style.transform = 'translateY(' + (-(count - pos) * LINE) + 'em)';
+        if (reset) {
+          void track.offsetWidth;
+          track.style.transition = '';
+        }
+      }
+      function moveDown() {
+        if (pos === count) {
+          pos = 0;
+          place(true);
+        }
+        pos += 1;
+        track.style.transform = 'translateY(' + (-(count - pos) * LINE) + 'em)';
+      }
+      /* Changes every 1.5 seconds on every device, always downward. */
+      place(true);
+      setInterval(moveDown, 1500);
     }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    function restart() {
-      stop();
-      if (reduce) return;
-      timer = setInterval(function () { set(i + 1, false); }, delay());
-    }
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () { set(Number(tab.dataset.i), true); });
-    });
-    /* It changes every 2 seconds everywhere; reduced-motion users get the tabs instead. */
-    set(0, false);
-    restart();
   }
 
   /* ---------- dot-matrix portrait (C) ---------- */
@@ -57,12 +68,19 @@
     } catch (e) {
       pixels = null;
     }
-    if (!pixels) return; /* keep the photo fallback */
+    if (!pixels) {
+      document.documentElement.classList.remove('portrait-pending');
+      return; /* keep the photo fallback */
+    }
     frame.classList.add('is-canvas');
+    document.documentElement.classList.remove('portrait-pending');
     canvas.hidden = false;
     resize();
   };
-  img.src = photo.getAttribute('src');
+  img.onerror = function () {
+    document.documentElement.classList.remove('portrait-pending');
+  };
+  img.src = photo.getAttribute('data-matrix-src') || photo.currentSrc || photo.src;
 
   function resize() {
     var rect = canvas.getBoundingClientRect();
@@ -76,39 +94,60 @@
     draw();
   }
 
-  function draw() {
-    if (!pixels || !size) return;
-    var dark = document.documentElement.dataset.theme === 'dark';
-    ctx.clearRect(0, 0, size, size);
+  function paint(context, cssSize, dark, usePointer) {
+    if (!pixels || !cssSize) return;
+    var c = cssSize / N;
+    context.clearRect(0, 0, cssSize, cssSize);
     for (var y = 0; y < N; y++) {
       for (var x = 0; x < N; x++) {
         var idx = (y * N + x) * 4;
         var r = pixels[idx], g = pixels[idx + 1], bl = pixels[idx + 2];
         var lum = (0.299 * r + 0.587 * g + 0.114 * bl) / 255;
         var darkness = 1 - lum;
-        var px = x * cell + cell / 2;
-        var py = y * cell + cell / 2;
+        var px = x * c + c / 2;
+        var py = y * c + c / 2;
         var near = false;
-        if (pointer) {
+        if (usePointer && pointer) {
           var dx = px - pointer.x, dy = py - pointer.y;
-          near = (dx * dx + dy * dy) < (size * 0.19) * (size * 0.19);
+          near = (dx * dx + dy * dy) < (cssSize * 0.19) * (cssSize * 0.19);
         }
-        var rad = 0.45 + darkness * cell * 0.56;
-        ctx.beginPath();
+        var rad = 0.45 + darkness * c * 0.56;
+        context.beginPath();
         if (near) {
-          ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + bl + ')';
-          ctx.arc(px, py, rad + 0.4, 0, Math.PI * 2);
+          context.fillStyle = 'rgb(' + r + ',' + g + ',' + bl + ')';
+          context.arc(px, py, rad + 0.4, 0, Math.PI * 2);
         } else {
           var alpha = 0.16 + 0.8 * darkness;
-          ctx.fillStyle = dark
+          context.fillStyle = dark
             ? 'rgba(95, 224, 150, ' + alpha.toFixed(3) + ')'
             : 'rgba(8, 84, 46, ' + alpha.toFixed(3) + ')';
-          ctx.arc(px, py, rad, 0, Math.PI * 2);
+          context.arc(px, py, rad, 0, Math.PI * 2);
         }
-        ctx.fill();
+        context.fill();
       }
     }
   }
+
+  function draw() {
+    if (!pixels || !size) return;
+    paint(ctx, size, document.documentElement.dataset.theme === 'dark', true);
+  }
+
+  /* Theme transitions clone the page and need the portrait drawn in the new
+     theme before the snapshot is taken. */
+  window.__hdsPaintPortrait = function (target, dark) {
+    if (!pixels || !size || !target || !target.getContext) return false;
+    try {
+      target.width = Math.round(size * dpr);
+      target.height = Math.round(size * dpr);
+      var tctx = target.getContext('2d');
+      tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      paint(tctx, size, !!dark, false);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  };
 
   function schedule() {
     if (raf) return;
@@ -130,5 +169,6 @@
 
   window.addEventListener('resize', resize);
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  document.addEventListener('hds-theme-sync', draw);
   if ('MutationObserver' in window) new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 })();

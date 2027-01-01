@@ -70,15 +70,15 @@
 <div class="wrap page page-projects" id="projects">
   <header class="pr-hero">
     <div class="pr-top">
-      <span class="eyebrow">{{ with .Params.eyebrow }}{{ . }} · {{ end }}{{ len $projects }} files changed</span>
+      <span class="eyebrow">{{ with .Params.eyebrow }}{{ . }}{{ end }}</span>
       <a class="pr-gh" href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">@harshdeepsinghin on GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <h1 class="pr-title" aria-label="Things I got tired of — things I built instead">
+    <h1 class="pr-title" aria-label="Things I got tired of, things I built instead">
       <del class="pr-title-del"><span class="pr-sign" aria-hidden="true">−</span> things I got tired of</del>
       <ins class="pr-title-add"><span class="pr-sign" aria-hidden="true">+</span> things I built instead</ins>
     </h1>
     {{ with .Description }}<p class="pr-lede">{{ . }}</p>{{ end }}
-    <p class="pr-meta"><span>{{ len $projects }} projects</span><span>2023–2026</span><span>built &amp; shipped</span></p>
+    <p class="pr-meta"><span>2023–2026</span><span>built &amp; shipped</span></p>
   </header>
 
   <div class="pr-layout">
@@ -86,12 +86,10 @@
       <div class="pr-rail-progress" aria-hidden="true"><span data-pr-bar></span></div>
       <div class="pr-rail-head">
         <span class="pr-rail-label"><span class="pr-label-d">Files changed</span><span class="pr-label-m">Projects</span></span>
-        <span class="pr-progress"><b data-pr-current>01</b> / {{ printf "%02d" (len $projects) }}</span>
       </div>
       <nav class="pr-files-nav" aria-label="Projects on this page">
         {{ range $i, $p := $projects }}
         <a class="rail-link{{ if eq $i 0 }} is-active{{ end }}" href="#file-{{ $p.slug }}" data-rail="{{ $p.slug }}"{{ if eq $i 0 }} aria-current="location"{{ end }}>
-          <span class="rail-num">{{ printf "%02d" (add $i 1) }}</span>
           <span class="rail-name">{{ $p.name }}</span>
           <span class="rail-lang">{{ $p.lang }}</span>
         </a>
@@ -105,7 +103,6 @@
       <article class="hunk" id="file-{{ $p.slug }}" data-reveal>
         <header class="hunk-head">
           <div class="hunk-title">
-            <span class="hunk-num">{{ printf "%02d" (add $i 1) }}</span>
             <h2 class="hunk-name">{{ $p.name }}</h2>
           </div>
           <div class="hunk-meta">
@@ -155,7 +152,7 @@
         <span class="pr-end-sign" aria-hidden="true">+</span>
         <div>
           <p class="pr-end-kicker">End of diff</p>
-          <p class="pr-end-text">{{ len $projects }} files changed. The rest of the shelf — forks, experiments and smaller tools — lives on <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>.</p>
+          <p class="pr-end-text">The rest of the shelf: forks, experiments and smaller tools, lives on <a href="{{ site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>.</p>
         </div>
       </footer>
     </div>
@@ -201,7 +198,7 @@
           <span class="ms-ico" aria-hidden="true">{{ partial "social-icon.html" (or $item.icon "mail") }}</span>
           <span class="ms-txt"><b>{{ or $item.title $item.url }}</b>{{ with $item.sub }}<small title="{{ . }}">{{ . }}</small>{{ end }}</span>
           {{ if not $isMail }}<span class="ms-go" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>{{ end }}
-          {{ with $item.note }}<span class="sr-only"> — {{ . }}</span>{{ end }}
+          {{ with $item.note }}<span class="sr-only">, {{ . }}</span>{{ end }}
         </a>
         {{ end }}
         {{ end }}
@@ -211,7 +208,7 @@
     {{ end }}
   </div>
   {{ else }}
-  <p class="social-empty">No links here yet — say hello at <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
+  <p class="social-empty">No links here yet, say hello at <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p>
   {{ end }}
 </div>
 

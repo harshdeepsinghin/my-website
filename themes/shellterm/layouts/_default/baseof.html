@@ -26,6 +26,10 @@
     {{- $projects := resources.Get "js/projects.js" | fingerprint -}}
     <script src="{{ $projects.RelPermalink }}" integrity="{{ $projects.Data.Integrity }}" defer></script>
   {{ end }}
+  {{ if and .File (eq .File.BaseFileName "socials") }}
+    {{- $socials := resources.Get "js/socials.js" | fingerprint -}}
+    <script src="{{ $socials.RelPermalink }}" integrity="{{ $socials.Data.Integrity }}" defer></script>
+  {{ end }}
   <script src="{{ $reveal.RelPermalink }}" integrity="{{ $reveal.Data.Integrity }}" defer></script>
   {{ if (findRE "<pre" .Content 1) }}
     {{- $copy := resources.Get "js/copy-code-button.js" | fingerprint -}}

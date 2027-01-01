@@ -34,10 +34,10 @@ Cybersecurity and Systems Engineering undergraduate with strong foundations in l
 
 ## Education {#education}
 
-- **B.Tech in Computer Science Engineering (Cyber Security)** — UPES Dehradun · Aug 2023 – Present
+- **B.Tech in Computer Science Engineering (Cyber Security)**, UPES Dehradun · Aug 2023 – Present
   - CGPA: 8.44/10
-- **12th, CBSE** — SMCS Vikasnagar · Apr 2022 – Mar 2023 · 74%
-- **10th, CBSE** — SMCS Vikasnagar · Apr 2020 – Mar 2021 · 74.4%
+- **12th, CBSE**, SMCS Vikasnagar · Apr 2022 – Mar 2023 · 74%
+- **10th, CBSE**, SMCS Vikasnagar · Apr 2020 – Mar 2021 · 74.4%
 
 ## Technical Skills {#skills}
 
@@ -51,17 +51,17 @@ Cybersecurity and Systems Engineering undergraduate with strong foundations in l
 
 ## Internships {#internships}
 
-- **Razorpay** — *Privacy Engineer Intern* · Present
-- **Ant Tek, Dehradun** — *Technical Engineering Intern* · Jun 2025 – Jul 2025
+- **Razorpay**, *Privacy Engineer Intern* · Present
+- **Ant Tek, Dehradun**, *Technical Engineering Intern* · Jun 2025 – Jul 2025
   - Automated internal workflow scripts using Bash, improving tooling reliability and reducing repetitive setup effort.
   - Streamlined developer environments through modular provisioning enhancements and Git-based version control.
-- **Ardas Samaj Kalyan (ASK), Dehradun** — *Social Intern* · Jun 2024 – Jul 2024
+- **Ardas Samaj Kalyan (ASK), Dehradun**, *Social Intern* · Jun 2024 – Jul 2024
   - Conducted cyber safety awareness sessions for 200+ individuals, improving digital literacy and online hygiene.
   - Assisted entrepreneurs with digital presence setup and basic data tracking practices for community initiatives.
 
 ## Projects {#projects}
 
-- **PehraSafe — Low-Bandwidth Real-Time Telemetry System** · WebSockets, Systems Design · 2026 – Present
+- **PehraSafe: Low-Bandwidth Real-Time Telemetry System** · WebSockets, Systems Design · 2026 – Present
   - Designed a real-time location telemetry system optimized for ultra-low bandwidth usage (~5 KB/min), enabling continuous tracking under constrained network conditions.
   - Engineered an application-layer algorithm using binary and delta binary encoding, reducing payload size to ~9–13 bytes per update.
   - Conducted layer-wise network overhead analysis, achieving a total transmission size of 80–120 bytes per update.
@@ -73,16 +73,16 @@ Cybersecurity and Systems Engineering undergraduate with strong foundations in l
 - **Homelab Infrastructure (Proxmox-based)** · Proxmox, Linux, Networking · Sep 2023 – Present
   - Designed isolated virtualized environments to experiment with networking, service deployment, and system behavior under controlled conditions.
   - Configured networking, service exposure, and system-level experimentation for infrastructure testing and deployment scenarios.
-- **Striiks — CLI Habit Tracker** ([Striiks](https://github.com/harshdeepsinghin/striiks)) · Python, CLI Tooling · Nov 2022 – Apr 2025
+- **Striiks: CLI Habit Tracker** ([Striiks](https://github.com/harshdeepsinghin/striiks)) · Python, CLI Tooling · Nov 2022 – Apr 2025
   - Built a Python-based CLI streak tracker with MySQL-backed persistence to monitor and manage habit consistency.
   - Designed a command-driven interface (start, add, break, view) with structured data handling for reliable state management.
 
 ## Certifications & Accomplishments {#certifications}
 
 - **GATE 2026 Qualified**
-- **Google — Foundations of Cybersecurity Certificate (Coursera)** · [Verify](https://www.coursera.org/account/accomplishments/verify/PEDMG7833KIV)
-- **Eureka Jr. Semi-finalist** — E-Cell IIT Bombay (2021, 2022)
-- **Certification of Appreciation** — ASK (Ardas Samaj Kalyan) NGO
+- **Google: Foundations of Cybersecurity Certificate (Coursera)** · [Verify](https://www.coursera.org/account/accomplishments/verify/PEDMG7833KIV)
+- **Eureka Jr. Semi-finalist**, E-Cell IIT Bombay (2021, 2022)
+- **Certification of Appreciation**, ASK (Ardas Samaj Kalyan) NGO
 
 ## Co-Curricular Activities {#co-curricular-activities}
 

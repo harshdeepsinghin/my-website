@@ -1,13 +1,13 @@
 ---
 title: "About"
 eyebrow: "Profile"
-description: "Privacy Engineer Intern at Razorpay, cybersecurity student, Linux user — the longer version."
+description: "Privacy Engineer Intern at Razorpay, cybersecurity student, Linux user, the longer version."
 aliases:
   - /who
   - /info
 ---
 
-Hi! I'm **Harshdeep Singh**, a problem solver with a deep love for cybersecurity, privacy, Linux, and open-source software. I thrive on learning, creating, and sharing knowledge — always pushing the boundaries of what technology can do.
+Hi! I'm **Harshdeep Singh**, a problem solver with a deep love for cybersecurity, privacy, Linux, and open-source software. I thrive on learning, creating, and sharing knowledge, always pushing the boundaries of what technology can do.
 
 ## Who I Am
 

@@ -2,9 +2,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- $title := .Site.Title -}}
 {{- if not .IsHome -}}
-  {{- $title = printf "%s — %s" .Title .Site.Title -}}
+  {{- $title = printf "%s | %s" .Title .Site.Title -}}
 {{- else -}}
-  {{- $title = printf "%s — %s" .Site.Title .Site.Params.role -}}
+  {{- $title = printf "%s | %s" .Site.Title .Site.Params.role -}}
 {{- end -}}
 <title>{{ $title }}</title>
 {{- $desc := .Site.Params.description -}}
@@ -30,3 +30,21 @@
     if (storedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
   } catch (e) {}
 </script>
+{{- if .IsHome }}
+<link rel="preload" as="image" href="{{ "images/profile-photo-3-matrix.webp" | relURL }}" type="image/webp" media="(min-width: 721px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)">
+<script>
+  (function () {
+    try {
+      if (!window.matchMedia) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (window.matchMedia('(max-width: 720px), (hover: none), (pointer: coarse)').matches) return;
+      /* Hide the photo until the dot-matrix portrait is ready so the
+         full-colour photo never flashes first on refresh. */
+      document.documentElement.classList.add('portrait-pending');
+      setTimeout(function () {
+        document.documentElement.classList.remove('portrait-pending');
+      }, 2500);
+    } catch (e) {}
+  })();
+</script>
+{{- end }}
